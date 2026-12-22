@@ -92,8 +92,8 @@ input,select{border:1px solid #ddd1bc;background:#fff;font-weight:400}
   <section class="card">
     <h2>التفاصيل والمكان</h2>
     <div class="date"><span>الأحد</span><b>27</b><span>كانون الأول</span></div>
-    <p>الساعة الثالثة عصراً<br><b>قاعة السلطان – البصرة</b></p>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+البصرة">موقع القاعة على الخريطة</a>
+    <p>الساعة الثالثة عصراً<br><b>قاعة السلطان – البصرة / المعقل</b></p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+المعقل+البصرة">موقع القاعة على الخريطة</a>
     <button class="btn" type="button" id="cal">إضافة إلى التقويم</button>
   </section>
   <section class="card">
@@ -144,10 +144,10 @@ function knockSound() {
 
 function knock() {
   if (knocks === 3) return;
-  knockSound(); play();
+  knockSound();
   hero.classList.add('knock'); setTimeout(() => hero.classList.remove('knock'), 150);
   $('counter').textContent = ++knocks + ' / 3';
-  if (knocks === 3) { hero.classList.add('open'); setTimeout(fly, 1100); }
+  if (knocks === 3) { hero.classList.add('open'); song.muted = true; play(); setTimeout(() => { song.currentTime = 0; song.muted = false; }, 3000); setTimeout(fly, 1100); }
 }
 hero.onclick = knock;
 hero.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knock(); } };
@@ -223,7 +223,7 @@ $('cal').onclick = () => {
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Henna//AR', 'BEGIN:VEVENT',
     'UID:henna-mariam-salah-2026', 'DTSTAMP:20261223T000000Z',
     'DTSTART:20261227T120000Z', 'DTEND:20261227T160000Z',
-    'SUMMARY:حفل حنة مريم وصلاح', 'LOCATION:قاعة السلطان - البصرة',
+    'SUMMARY:حفل حنة مريم وصلاح', 'LOCATION:قاعة السلطان - البصرة / المعقل',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
