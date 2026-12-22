@@ -138,7 +138,6 @@
     .hinge-1 { top: 24%; }
     .hinge-2 { top: 54%; }
     .hinge-3 { top: 80%; }
-
     .knocker {
       position: absolute;
       top: 52%;
@@ -194,7 +193,6 @@
       font-size: 12px;
       color: var(--gold-light);
     }
-
     .door-caption {
       margin-top: 18px;
       text-align: center;
@@ -294,7 +292,6 @@
   </style>
 </head>
 <body>
-
   <canvas id="birds3DCanvas"></canvas>
 
   <div id="doorOverlay">
@@ -340,7 +337,7 @@
     <section class="card hero">
       <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="heading-sub">دَعْوَةُ حَفْلَةِ الحِنَّة</div>
-      <div class="invite-line">نتشرف بدعوتكم لمشاركتنا فرحتنا بحضور حفلة الحنّة</div>
+      <div class="invite-line">يتشرفون بدعوتكم لمشاركتنا فرحتنا بحضور حفلة الحنّة</div>
       <div class="names">مريم <span class="amp">&amp;</span> صلاح</div>
       <div class="divider"></div>
       <p class="verse">حضوركم يتمم فرحتنا .. وأهلاً وسهلاً بالجميع</p>
@@ -362,7 +359,7 @@
       <div class="divider"></div>
       <div class="detail-row"><strong>التاريخ:</strong> الأحد، 27 ديسمبر 2026</div>
       <div class="detail-row"><strong>الوقت:</strong> الساعة الثالثة عصراً (3:00 PM)</div>
-      <div class="detail-row"><strong>المكان:</strong> قاعة السلطان – البصرة المعقل</div>
+      <div class="detail-row"><strong>المكان:</strong> قاعة السلطان – البصرة</div>
 
       <a class="btn btn-olive" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+البصرة" target="_blank" rel="noopener">
         موقع قاعة السلطان على الخريطة
@@ -401,7 +398,6 @@
       <div id="rsvpMsg"></div>
     </section>
   </main>
-
   <script>
     let audioCtx = null;
     let knocks = 0;
@@ -412,6 +408,11 @@
     const counter = document.getElementById('knockCounter');
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
+
+    if (bgMusic) {
+      bgMusic.preload = 'auto';
+      bgMusic.load();
+    }
 
     function playKnockSound() {
       try {
@@ -553,11 +554,18 @@
         setTimeout(() => { overlay.style.display = 'none'; }, 900);
       }, 1250);
     }
-
     function knockDoor() {
       if (opening) return;
       knocks = Math.min(knocks + 1, 3);
       playKnockSound();
+
+      if (bgMusic && bgMusic.paused) {
+        bgMusic.muted = false;
+        bgMusic.volume = 1;
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '❚❚ إيقاف المولود';
+        }).catch(() => {});
+      }
 
       arch.classList.remove('knocking');
       void arch.offsetWidth;
@@ -566,4 +574,66 @@
 
       if (knocks >= 3) {
         opening = true;
-        counter.textContent = '
+        counter.textContent = '3 / 3';
+        setTimeout(finishOpening, 340);
+      }
+    }
+
+    arch.addEventListener('click', knockDoor);
+    arch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        knockDoor();
+      }
+    });
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '❚❚ إيقاف المولود';
+        }).catch(() => {
+          alert('تأكد من رفع ملف الصوت باسم gharrid.mp3 بجانب index.html');
+        });
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '♪ غرّد يا طير';
+      }
+    }
+
+    const eventDate = new Date('2026-12-27T15:00:00+03:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, eventDate - Date.now());
+      document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cdHours').textContent = Math.floor((diff / 3600000) % 24);
+      document.getElementById('cdMins').textContent = Math.floor((diff / 60000) % 60);
+      document.getElementById('cdSecs').textContent = Math.floor((diff / 1000) % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function addToCalendar() {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        'DTSTART:20261227T120000Z', 'DTEND:20261227T160000Z',
+        'SUMMARY:حفل حنة مريم وصلاح', 'LOCATION:قاعة السلطان - البصرة',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'henna-mariam-salah.ics'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function submitRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const count = document.getElementById('guestCount').value;
+      const msg = document.getElementById('rsvpMsg');
+      msg.style.display = 'block';
+      msg.textContent = `شكراً لك يا ${name}، تم تسجيل تأكيد حضوركم (${count}).`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
