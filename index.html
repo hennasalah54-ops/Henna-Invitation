@@ -1,644 +1,241 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة حفل الحنّة | مريم &amp; صلاح</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f0e4;
-      --card: #fffdf8;
-      --olive: #3b4a36;
-      --gold: #b38b47;
-      --gold-light: #e2c583;
-      --text: #2e2923;
-      --muted: #6c6154;
-      --border: rgba(179, 139, 71, 0.3);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة حفل الحنّة | مريم &amp; صلاح</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#3b4a36;--gold:#b38b47;--gold2:#e2c583;--card:#fffdf8;--muted:#6c6154}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:#f6f0e4;color:#2e2923;min-height:100vh;overflow-x:hidden}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(226, 197, 131, 0.25), transparent 48%),
-        radial-gradient(circle at bottom left, rgba(59, 74, 54, 0.11), transparent 48%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
 
-    /* ================= شاشة الباب الحقيقي 3D ================= */
-    #doorOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 35%, #3d2e20 0%, #17100b 100%);
-      perspective: 1800px;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
-    }
-    #doorOverlay.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .door-arch {
-      position: relative;
-      width: min(88vw, 360px);
-      height: min(66vh, 500px);
-      border-radius: 190px 190px 18px 18px;
-      padding: 14px;
-      background: linear-gradient(145deg, #f1d99b, #9c7432 55%, #5c4017);
-      box-shadow:
-        0 30px 75px rgba(0, 0, 0, 0.78),
-        inset 0 2px 6px rgba(255, 248, 224, 0.65);
-      transform-style: preserve-3d;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .door-cavity {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 178px 178px 10px 10px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, #fff9e8 0%, #ead6ad 62%, #c9ab72 100%);
-      box-shadow: inset 0 0 45px rgba(34, 21, 10, 0.75);
-      transform-style: preserve-3d;
-    }
-
-    .door-light-beam {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(255, 246, 214, 0.95), rgba(255, 246, 214, 0) 70%);
-      opacity: 0;
-      transition: opacity 0.9s ease;
-      pointer-events: none;
-    }
-    .door-arch.open .door-light-beam { opacity: 1; }
-
-    .door-leaf {
-      position: absolute;
-      top: 0;
-      width: 50%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 1.45s cubic-bezier(0.2, 0.85, 0.25, 1);
-      background:
-        linear-gradient(90deg, rgba(0,0,0,0.22), transparent 18%, transparent 82%, rgba(0,0,0,0.28)),
-        linear-gradient(180deg, #6e4b2c 0%, #4b311b 52%, #2f1d0f 100%);
-      box-shadow: inset 0 0 18px rgba(0,0,0,0.45);
-    }
-
-    .door-left {
-      left: 0;
-      transform-origin: left center;
-      border-right: 2px solid rgba(226, 197, 131, 0.55);
-    }
-    .door-right {
-      right: 0;
-      transform-origin: right center;
-      border-left: 2px solid rgba(226, 197, 131, 0.55);
-    }
-
-    .door-panel {
-      position: absolute;
-      left: 14%;
-      right: 14%;
-      border: 2px solid rgba(226, 197, 131, 0.52);
-      border-radius: 10px;
-      box-shadow:
-        inset 0 3px 8px rgba(0,0,0,0.45),
-        0 1px 0 rgba(255,235,185,0.25);
-    }
-    .panel-top { top: 18%; height: 28%; border-radius: 70px 70px 10px 10px; }
-    .panel-bottom { bottom: 10%; height: 34%; }
-
-    .hinge {
-      position: absolute;
-      width: 10px;
-      height: 28px;
-      border-radius: 3px;
-      background: linear-gradient(90deg, #7c5821, #f0d797, #7c5821);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
-    }
-    .door-left .hinge { left: 4px; }
-    .door-right .hinge { right: 4px; }
-    .hinge-1 { top: 24%; }
-    .hinge-2 { top: 54%; }
-    .hinge-3 { top: 80%; }
-
-    .knocker {
-      position: absolute;
-      top: 52%;
-      width: 28px;
-      height: 46px;
-      border-radius: 16px;
-      border: 3px solid #e7c982;
-      background: radial-gradient(circle at 30% 25%, #fff0bd, #9b7028 75%);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.55);
-      transform-origin: top center;
-    }
-    .door-left .knocker { right: 16px; }
-    .door-right .knocker { left: 16px; }
-
-    .door-arch.open .door-left { transform: rotateY(-118deg); }
-    .door-arch.open .door-right { transform: rotateY(118deg); }
-
-    @keyframes doorKnock3D {
-      0%, 100% { transform: rotateY(0deg) translateZ(0); }
-      25% { transform: rotateY(-4.5deg) translateZ(12px); }
-      60% { transform: rotateY(4.5deg) translateZ(12px); }
-    }
-    .door-arch.knocking { animation: doorKnock3D 0.26s ease-in-out 2; }
-
-    .door-center-crest {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%) translateZ(24px);
-      z-index: 6;
-      background: linear-gradient(180deg, rgba(59,74,54,0.96), rgba(34,45,32,0.98));
-      color: #fff8ea;
-      border: 2px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 12px 24px;
-      text-align: center;
-      box-shadow: 0 14px 30px rgba(0,0,0,0.45);
-      pointer-events: none;
-      white-space: nowrap;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .door-arch.open .door-center-crest {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.8);
-    }
-    .door-center-crest .names-mini {
-      font-family: 'Amiri', serif;
-      font-size: 24px;
-      font-weight: 700;
-      display: block;
-    }
-    .door-center-crest .tap-mini {
-      font-size: 12px;
-      color: var(--gold-light);
-    }
-
-    .door-caption {
-      margin-top: 18px;
-      text-align: center;
-      color: #f9efd9;
-    }
-    .door-caption .t1 { font-family: 'Amiri', serif; font-size: 25px; }
-    .door-caption .t2 {
-      font-size: 14px;
-      color: var(--gold-light);
-      margin-top: 4px;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    /* ================= كانفاس الطيور 3D ================= */
-    #birds3DCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 10002;
-    }
-
-    /* ================= البطاقة الرئيسية ================= */
-    .container {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 20px 14px 96px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(59, 74, 54, 0.06);
-      text-align: center;
-    }
-
-    .hero {
-      padding: 34px 20px 28px;
-      border: 1.5px solid rgba(179, 139, 71, 0.42);
-    }
-    .bismillah { font-family: 'Amiri', serif; font-size: 23px; color: var(--gold); margin-bottom: 10px; }
-    .heading-sub { font-family: 'Amiri', serif; font-size: 24px; color: var(--olive); margin-bottom: 6px; }
-    .invite-line { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-    .names { font-family: 'Amiri', serif; font-size: 42px; font-weight: 700; color: var(--olive); line-height: 1.25; }
-    .amp { color: var(--gold); font-size: 28px; display: block; line-height: 1.1; }
-    .divider { width: 92px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 14px auto; }
-    .verse { font-size: 15px; color: var(--muted); }
-
-    h3.section-title { font-family: 'Amiri', serif; font-size: 28px; color: var(--olive); }
-
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    .cd-box { background: #f8f2e6; border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; }
-    .cd-num { font-size: 22px; font-weight: 700; color: var(--olive); display: block; }
-    .cd-label { font-size: 12px; color: var(--muted); }
-
-    .detail-row { margin: 10px 0; font-size: 16px; line-height: 1.7; }
-    .detail-row strong { color: var(--olive); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 100%; padding: 13px 18px; border-radius: 999px; border: none;
-      font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700;
-      text-decoration: none; cursor: pointer; margin-top: 10px;
-    }
-    .btn-olive { background: var(--olive); color: #fff; }
-    .btn-gold { background: var(--gold); color: #fff; }
-
-    .schedule-item {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #fbf7ef; border-right: 4px solid var(--gold);
-      border-radius: 12px; padding: 13px 16px; margin-top: 10px; font-size: 16px;
-    }
-    .schedule-item .label { font-weight: 700; }
-    .schedule-item .time { color: var(--muted); font-size: 14px; }
-
-    .form-group { text-align: right; margin-top: 14px; }
-    .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--olive); }
-    .form-group input, .form-group select {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid #ddd1bc; background: #fff; font-family: 'Tajawal', sans-serif; font-size: 15px;
-    }
-    #rsvpMsg { margin-top: 12px; font-size: 14px; color: var(--olive); font-weight: 700; display: none; }
-
-    #musicBtn {
-      position: fixed; bottom: 18px; left: 18px; z-index: 9998;
-      padding: 10px 16px; border-radius: 999px;
-      border: 1px solid rgba(226, 197, 131, 0.65);
-      background: rgba(59, 74, 54, 0.95); color: #fff8ea;
-      font-family: 'Tajawal', sans-serif; font-size: 14px; cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.24);
-    }
-  </style>
+#hero{position:relative;height:100vh;height:100svh;overflow:hidden;cursor:pointer;background:#2b1d10}
+#garden{position:absolute;inset:0;transition:transform 6s ease-out;background:url(garden.jpg) center/cover,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20400%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27k%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23fff3cc%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23e9cf94%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%239c7b4e%27/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%27l%27%3E%3Cstop%20stop-color%3D%27%23fffbe8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23fff2c0%27%20stop-opacity%3D%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%27200%27%20height%3D%27400%27%20fill%3D%27url%28%23k%29%27/%3E%3Cpath%20d%3D%27M66%20232V160Q66%20135%20100%20112Q134%20135%20134%20160V232Z%27%20fill%3D%27%23dcc294%27/%3E%3Cpath%20d%3D%27M86%20232V180Q86%20162%20100%20155Q114%20162%20114%20180V232Z%27%20fill%3D%27%238a6a42%27/%3E%3Cpath%20d%3D%27M76%20140Q100%2092%20124%20140Z%27%20fill%3D%27%23c9a96f%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27120%27%20r%3D%27110%27%20fill%3D%27url%28%23l%29%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%27118%27%20r%3D%2710.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%27109%27%20r%3D%2710.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%27160%27%20r%3D%277.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%27104%27%20r%3D%2710.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%27182%27%20r%3D%276.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%27128%27%20r%3D%2710.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%27117%27%20r%3D%277.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%27197%27%20r%3D%277.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%27177%27%20r%3D%276.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%27169%27%20r%3D%2710.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27234%27%20r%3D%278.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27200%27%20r%3D%278.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27226%27%20r%3D%2711.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%27106%27%20r%3D%279.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%27118%27%20r%3D%279.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%27107%27%20r%3D%2710.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%27148%27%20r%3D%279.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%27109%27%20r%3D%278.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%27200%27%20r%3D%2710.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%27153%27%20r%3D%2710.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27148%27%20r%3D%2710.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%27210%27%20r%3D%277.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%27233%27%20r%3D%279.7%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27177%27%20r%3D%2712.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27137%27%20r%3D%279.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%27152%27%20r%3D%278.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%27130%27%20r%3D%278.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27122%27%20r%3D%278.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%27150%27%20r%3D%2710.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%27172%27%20r%3D%2710.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27226%27%20r%3D%2712.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%27154%27%20r%3D%279.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%27105%27%20r%3D%277.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%27185%27%20r%3D%277.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27237%27%20r%3D%2710.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27187%27%20r%3D%277.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27185%27%20r%3D%279.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%27244%27%20r%3D%279.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%27117%27%20r%3D%2711.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%27199%27%20r%3D%279.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27174%27%20r%3D%277.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%27140%27%20r%3D%2710.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%27134%27%20r%3D%278.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%27128%27%20r%3D%2710.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%27187%27%20r%3D%2711.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27218%27%20r%3D%2711.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%27169%27%20r%3D%2711.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%27166%27%20r%3D%277.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27236%27%20r%3D%2712.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%27110%27%20r%3D%279.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%27189%27%20r%3D%2712.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%27193%27%20r%3D%2711.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27113%27%20r%3D%279.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%27122%27%20r%3D%2711.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27237%27%20r%3D%2711.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%27237%27%20r%3D%2711.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2799%27%20r%3D%2710.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27117%27%20r%3D%2711.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%27148%27%20r%3D%2710.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-4%27%20cy%3D%27215%27%20r%3D%2711.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27235%27%20r%3D%279.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27127%27%20r%3D%278.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27210%27%20r%3D%278.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27104%27%20r%3D%2711.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27217%27%20r%3D%279.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27174%27%20r%3D%276.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%27186%27%20r%3D%2711.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%27166%27%20r%3D%2711.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%27173%27%20r%3D%2710.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27104%27%20r%3D%277.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2741%27%20cy%3D%27171%27%20r%3D%2710.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27187%27%20r%3D%279.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%27163%27%20r%3D%2710.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27132%27%20r%3D%279.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%27229%27%20r%3D%277.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%27113%27%20r%3D%279.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27159%27%20r%3D%277.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%27230%27%20r%3D%277.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%27227%27%20r%3D%2712.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%27109%27%20r%3D%2712.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%27220%27%20r%3D%277.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27156%27%20r%3D%279.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%27203%27%20r%3D%276.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2798%27%20r%3D%278.7%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%27105%27%20r%3D%2712.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%27111%27%20r%3D%278.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%27122%27%20r%3D%2711.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%27196%27%20r%3D%2712.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%27233%27%20r%3D%2710.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27104%27%20r%3D%2711.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27199%27%20cy%3D%27135%27%20r%3D%276.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27193%27%20cy%3D%27108%27%20r%3D%2712.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27161%27%20cy%3D%27113%27%20r%3D%276.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27201%27%20cy%3D%27135%27%20r%3D%277.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27201%27%20cy%3D%27240%27%20r%3D%278.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%27142%27%20r%3D%278.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27162%27%20cy%3D%27170%27%20r%3D%277.7%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27193%27%20cy%3D%27244%27%20r%3D%276.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27189%27%20cy%3D%27178%27%20r%3D%277.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%27162%27%20r%3D%2710.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27184%27%20cy%3D%27177%27%20r%3D%2712.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27186%27%20cy%3D%27242%27%20r%3D%278.7%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27147%27%20r%3D%276.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27146%27%20cy%3D%27189%27%20r%3D%2712.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27155%27%20cy%3D%27108%27%20r%3D%2712.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27181%27%20cy%3D%27199%27%20r%3D%276.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27162%27%20r%3D%278.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27203%27%20cy%3D%27177%27%20r%3D%278.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27158%27%20cy%3D%27122%27%20r%3D%278.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27170%27%20r%3D%277.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27218%27%20r%3D%277.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27140%27%20r%3D%2710.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27180%27%20cy%3D%27174%27%20r%3D%2711.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27191%27%20cy%3D%27203%27%20r%3D%279.7%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27188%27%20cy%3D%27191%27%20r%3D%276.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27189%27%20cy%3D%27217%27%20r%3D%277.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27195%27%20cy%3D%27183%27%20r%3D%2712.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27101%27%20r%3D%2710.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27163%27%20r%3D%276.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27183%27%20cy%3D%27197%27%20r%3D%279.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%27106%27%20r%3D%2712.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27185%27%20cy%3D%27105%27%20r%3D%2711.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27194%27%20cy%3D%27222%27%20r%3D%278.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27159%27%20cy%3D%27192%27%20r%3D%279.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27232%27%20r%3D%278.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27182%27%20cy%3D%27191%27%20r%3D%277.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27165%27%20cy%3D%27193%27%20r%3D%2711.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27146%27%20cy%3D%27104%27%20r%3D%278.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27187%27%20cy%3D%27196%27%20r%3D%278.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27165%27%20r%3D%277.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%27108%27%20r%3D%279.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27218%27%20r%3D%2712.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27205%27%20cy%3D%27153%27%20r%3D%2712.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27149%27%20cy%3D%27109%27%20r%3D%2711.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27202%27%20cy%3D%27115%27%20r%3D%2711.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27198%27%20cy%3D%27201%27%20r%3D%278.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27119%27%20r%3D%2712.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27204%27%20r%3D%279.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%27221%27%20r%3D%276.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27195%27%20cy%3D%27113%27%20r%3D%2712.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27199%27%20cy%3D%27138%27%20r%3D%278.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27225%27%20r%3D%277.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%27223%27%20r%3D%278.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27195%27%20cy%3D%27138%27%20r%3D%2712.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27203%27%20cy%3D%27160%27%20r%3D%278.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27192%27%20cy%3D%27159%27%20r%3D%276.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27236%27%20r%3D%2710.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27148%27%20cy%3D%27205%27%20r%3D%279.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27184%27%20cy%3D%27138%27%20r%3D%276.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27155%27%20cy%3D%27157%27%20r%3D%278.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27189%27%20cy%3D%27241%27%20r%3D%278.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27163%27%20cy%3D%27179%27%20r%3D%279.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27184%27%20cy%3D%27106%27%20r%3D%279.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27178%27%20cy%3D%27163%27%20r%3D%278.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27171%27%20cy%3D%27177%27%20r%3D%278.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27166%27%20cy%3D%27109%27%20r%3D%278.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27194%27%20cy%3D%27125%27%20r%3D%276.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27207%27%20r%3D%277.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27165%27%20cy%3D%27104%27%20r%3D%278.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27171%27%20r%3D%2710.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27151%27%20cy%3D%27230%27%20r%3D%279.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27171%27%20cy%3D%27142%27%20r%3D%2711.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27159%27%20r%3D%2711.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27203%27%20cy%3D%27168%27%20r%3D%277.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27203%27%20cy%3D%27132%27%20r%3D%277.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27241%27%20r%3D%277.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27212%27%20r%3D%276.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27159%27%20cy%3D%27233%27%20r%3D%2710.7%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27203%27%20cy%3D%27189%27%20r%3D%279.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27187%27%20cy%3D%27112%27%20r%3D%277.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27129%27%20r%3D%2710.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27177%27%20cy%3D%27244%27%20r%3D%278.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27184%27%20cy%3D%27228%27%20r%3D%279.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27178%27%20cy%3D%2799%27%20r%3D%279.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27148%27%20cy%3D%27124%27%20r%3D%2712.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27129%27%20r%3D%279.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27159%27%20cy%3D%27100%27%20r%3D%278.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27167%27%20cy%3D%27154%27%20r%3D%276.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27189%27%20cy%3D%27171%27%20r%3D%277.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%27218%27%20r%3D%278.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2743%27%20r%3D%276.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27122%27%20cy%3D%2744%27%20r%3D%278.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%27-1%27%20r%3D%278.4%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2726%27%20r%3D%278.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2717%27%20r%3D%2710.3%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27147%27%20cy%3D%2750%27%20r%3D%2711.6%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2729%27%20r%3D%279.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2730%27%20r%3D%278.3%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%2717%27%20r%3D%276.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2711%27%20r%3D%2711.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27112%27%20cy%3D%2736%27%20r%3D%278.3%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%2716%27%20r%3D%276.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%2722%27%20r%3D%278.7%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2773%27%20cy%3D%2744%27%20r%3D%276.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2728%27%20r%3D%278.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%27-6%27%20r%3D%2711.5%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%27-6%27%20r%3D%279.6%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2747%27%20r%3D%279.7%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27149%27%20cy%3D%2731%27%20r%3D%2711.5%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%271%27%20cy%3D%2735%27%20r%3D%2711.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%274%27%20r%3D%278.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27191%27%20cy%3D%2713%27%20r%3D%277.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27163%27%20cy%3D%27-2%27%20r%3D%279.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27161%27%20cy%3D%2734%27%20r%3D%2710.9%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27121%27%20cy%3D%2710%27%20r%3D%277.9%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%2726%27%20r%3D%279.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27151%27%20cy%3D%275%27%20r%3D%276.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2723%27%20r%3D%277.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27177%27%20cy%3D%2749%27%20r%3D%277.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%2715%27%20r%3D%2711.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27-2%27%20r%3D%278.8%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2741%27%20r%3D%2710.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27156%27%20cy%3D%278%27%20r%3D%277.7%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2775%27%20cy%3D%2734%27%20r%3D%277.2%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%274%27%20r%3D%277.7%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2765%27%20cy%3D%2714%27%20r%3D%2712.0%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27-4%27%20r%3D%278.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2718%27%20r%3D%2710.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27183%27%20cy%3D%27-8%27%20r%3D%277.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%2726%27%20r%3D%2711.0%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27186%27%20cy%3D%2712%27%20r%3D%2711.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27121%27%20cy%3D%2736%27%20r%3D%2710.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2726%27%20r%3D%279.7%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2710%27%20r%3D%276.3%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2734%27%20r%3D%2711.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%2715%27%20r%3D%278.2%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%27-8%27%20r%3D%279.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2713%27%20cy%3D%27-4%27%20r%3D%278.4%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%27-5%27%20r%3D%277.0%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2782%27%20cy%3D%277%27%20r%3D%277.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2724%27%20r%3D%278.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%2736%27%20r%3D%2710.8%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2778%27%20cy%3D%2714%27%20r%3D%2711.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27180%27%20cy%3D%2715%27%20r%3D%2710.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27116%27%20cy%3D%2712%27%20r%3D%2710.6%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2723%27%20r%3D%279.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2727%27%20r%3D%278.2%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%277%27%20r%3D%279.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2719%27%20r%3D%2710.8%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2740%27%20r%3D%276.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%2726%27%20r%3D%279.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27181%27%20cy%3D%2727%27%20r%3D%2710.9%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%2741%27%20r%3D%279.7%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27166%27%20cy%3D%271%27%20r%3D%277.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27188%27%20cy%3D%27-1%27%20r%3D%278.2%27%20fill%3D%27%2359763a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2733%27%20r%3D%2711.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27177%27%20cy%3D%2741%27%20r%3D%2710.0%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2726%27%20r%3D%279.3%27%20fill%3D%27%237d9449%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%278%27%20r%3D%277.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27132%27%20cy%3D%2717%27%20r%3D%278.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27222%27%20r%3D%273.7%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%27211%27%20r%3D%273.6%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27189%27%20r%3D%272.7%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%27172%27%20r%3D%273.6%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27169%27%20r%3D%272.8%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%27207%27%20r%3D%272.7%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27204%27%20r%3D%274.5%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%27223%27%20r%3D%274.3%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%27222%27%20r%3D%273.7%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%27207%27%20r%3D%273.1%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%27181%27%20r%3D%273.3%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%27213%27%20r%3D%272.9%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%27194%27%20r%3D%274.0%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27185%27%20r%3D%272.6%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27203%27%20r%3D%273.2%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27176%27%20r%3D%274.5%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27170%27%20r%3D%274.6%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%27199%27%20r%3D%274.7%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27197%27%20r%3D%274.6%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27182%27%20r%3D%275.0%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27186%27%20r%3D%272.7%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%27209%27%20r%3D%272.6%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27203%27%20r%3D%275.0%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27217%27%20r%3D%274.3%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27175%27%20r%3D%274.0%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27187%27%20r%3D%272.6%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%27204%27%20r%3D%272.6%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%27184%27%20r%3D%273.8%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%27200%27%20r%3D%274.0%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%27213%27%20r%3D%272.9%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27181%27%20r%3D%272.9%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%27175%27%20r%3D%274.2%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27182%27%20r%3D%272.5%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27217%27%20r%3D%274.0%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%27219%27%20r%3D%274.3%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%27125%27%20r%3D%272.7%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27163%27%20cy%3D%27142%27%20r%3D%272.6%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27152%27%20cy%3D%27164%27%20r%3D%274.9%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%27161%27%20r%3D%274.1%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%27182%27%20r%3D%272.9%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27169%27%20r%3D%275.0%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27174%27%20cy%3D%27175%27%20r%3D%272.5%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27158%27%20r%3D%274.4%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%27195%27%20r%3D%273.2%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27148%27%20r%3D%274.4%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27178%27%20cy%3D%27143%27%20r%3D%272.6%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27156%27%20r%3D%274.5%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27179%27%20cy%3D%27146%27%20r%3D%274.8%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27161%27%20r%3D%272.9%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27176%27%20cy%3D%27139%27%20r%3D%272.9%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%27152%27%20r%3D%274.0%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27177%27%20cy%3D%27169%27%20r%3D%274.2%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27176%27%20cy%3D%27163%27%20r%3D%273.7%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%27185%27%20r%3D%273.6%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27159%27%20cy%3D%27187%27%20r%3D%274.5%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27130%27%20r%3D%274.8%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27133%27%20r%3D%274.1%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27162%27%20cy%3D%27135%27%20r%3D%272.6%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27156%27%20cy%3D%27170%27%20r%3D%272.6%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27130%27%20r%3D%274.0%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27158%27%20cy%3D%27192%27%20r%3D%273.8%27%20fill%3D%27%23f3b6c8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27186%27%20r%3D%274.8%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27155%27%20cy%3D%27139%27%20r%3D%272.8%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27179%27%20cy%3D%27189%27%20r%3D%274.4%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27175%27%20cy%3D%27169%27%20r%3D%273.2%27%20fill%3D%27%23c4587e%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27156%27%20cy%3D%27180%27%20r%3D%274.1%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27161%27%20cy%3D%27155%27%20r%3D%272.6%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27178%27%20cy%3D%27128%27%20r%3D%274.4%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27174%27%20cy%3D%27167%27%20r%3D%273.7%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27127%27%20r%3D%273.5%27%20fill%3D%27%23e28aa8%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M84%20232H116L190%20400H10Z%27%20fill%3D%27%23d8bd8c%27/%3E%3Cpath%20d%3D%27M81%20236H119%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M80%20238H120%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M77%20244H123%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M73%20255H127%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M66%20270H134%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M58%20288H142%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M47%20312H153%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M35%20339H165%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M21%20370H179%27%20stroke%3D%27%23a8875a%27%20stroke-width%3D%271.2%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%27240%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%27242%27%20r%3D%273.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2773%27%20cy%3D%27243%27%20r%3D%272.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27248%27%20r%3D%271.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%27245%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2777%27%20cy%3D%27246%27%20r%3D%273.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2773%27%20cy%3D%27241%27%20r%3D%273.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%27241%27%20r%3D%272.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%27250%27%20r%3D%272.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2773%27%20cy%3D%27243%27%20r%3D%272.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%27247%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%27243%27%20r%3D%272.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%27249%27%20r%3D%272.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%27246%27%20r%3D%273.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27243%27%20r%3D%272.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%27247%27%20r%3D%272.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%27242%27%20r%3D%272.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%27249%27%20r%3D%272.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2769%27%20cy%3D%27248%27%20r%3D%273.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%27250%27%20r%3D%273.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%27243%27%20r%3D%272.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%27247%27%20r%3D%272.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M66.6%20252H77.4L75.6%20262.2H68.4Z%27%20fill%3D%27%23a5603a%27/%3E%3Ccircle%20cx%3D%27133%27%20cy%3D%27248%27%20r%3D%273.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27126%27%20cy%3D%27241%27%20r%3D%273.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27125%27%20cy%3D%27244%27%20r%3D%271.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27132%27%20cy%3D%27244%27%20r%3D%272.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%27241%27%20r%3D%272.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27123%27%20cy%3D%27242%27%20r%3D%273.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27132%27%20cy%3D%27247%27%20r%3D%273.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27246%27%20r%3D%272.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27125%27%20cy%3D%27247%27%20r%3D%273.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27131%27%20cy%3D%27247%27%20r%3D%272.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27132%27%20cy%3D%27245%27%20r%3D%271.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%27247%27%20r%3D%273.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27131%27%20cy%3D%27244%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27123%27%20cy%3D%27245%27%20r%3D%272.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%27240%27%20r%3D%272.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27245%27%20r%3D%273.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%27244%27%20r%3D%273.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27133%27%20cy%3D%27241%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27246%27%20r%3D%272.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27126%27%20cy%3D%27244%27%20r%3D%271.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27132%27%20cy%3D%27246%27%20r%3D%273.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%27243%27%20r%3D%272.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M122.6%20252H133.4L131.6%20262.2H124.4Z%27%20fill%3D%27%23a5603a%27/%3E%3Ccircle%20cx%3D%2761%27%20cy%3D%27288%27%20r%3D%274.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27285%27%20r%3D%275.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27281%27%20r%3D%273.7%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%27282%27%20r%3D%275.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27276%27%20r%3D%274.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%27279%27%20r%3D%275.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27278%27%20r%3D%273.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27280%27%20r%3D%275.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%27283%27%20r%3D%274.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27282%27%20r%3D%275.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%27276%27%20r%3D%274.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27287%27%20r%3D%275.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%27277%27%20r%3D%274.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27272%27%20r%3D%273.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%27286%27%20r%3D%273.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%27274%27%20r%3D%275.7%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%27283%27%20r%3D%275.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27287%27%20r%3D%275.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27283%27%20r%3D%274.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27273%27%20r%3D%273.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27274%27%20r%3D%274.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27287%27%20r%3D%275.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M43%20292H61L58%20309H46Z%27%20fill%3D%27%23a5603a%27/%3E%3Ccircle%20cx%3D%27148%27%20cy%3D%27281%27%20r%3D%275.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27142%27%20cy%3D%27277%27%20r%3D%275.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27151%27%20cy%3D%27286%27%20r%3D%274.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%27283%27%20r%3D%273.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27272%27%20r%3D%274.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27273%27%20r%3D%274.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27284%27%20r%3D%274.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27141%27%20cy%3D%27283%27%20r%3D%274.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27144%27%20cy%3D%27277%27%20r%3D%273.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27154%27%20cy%3D%27276%27%20r%3D%275.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27145%27%20cy%3D%27289%27%20r%3D%275.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27157%27%20cy%3D%27283%27%20r%3D%275.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27142%27%20cy%3D%27284%27%20r%3D%273.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27272%27%20r%3D%275.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27149%27%20cy%3D%27272%27%20r%3D%273.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27286%27%20r%3D%274.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27287%27%20r%3D%274.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27284%27%20r%3D%274.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27143%27%20cy%3D%27283%27%20r%3D%274.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27141%27%20cy%3D%27274%27%20r%3D%273.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27155%27%20cy%3D%27283%27%20r%3D%274.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27153%27%20cy%3D%27281%27%20r%3D%273.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M139%20292H157L154%20309H142Z%27%20fill%3D%27%23a5603a%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%27319%27%20r%3D%274.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%27333%27%20r%3D%278.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%27343%27%20r%3D%276.5%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%27335%27%20r%3D%279.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27330%27%20r%3D%275.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%27323%27%20r%3D%274.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%27337%27%20r%3D%278.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%27322%27%20r%3D%276.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27325%27%20r%3D%277.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27328%27%20r%3D%277.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27321%27%20r%3D%277.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27344%27%20r%3D%275.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27319%27%20r%3D%274.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%27327%27%20r%3D%277.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27327%27%20r%3D%278.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27323%27%20r%3D%278.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%27336%27%20r%3D%277.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27340%27%20r%3D%276.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%27334%27%20r%3D%275.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27336%27%20r%3D%278.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%27338%27%20r%3D%274.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27327%27%20r%3D%276.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M10.5%20350H37.5L33.0%20375.5H15.0Z%27%20fill%3D%27%23a5603a%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27337%27%20r%3D%277.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27184%27%20cy%3D%27326%27%20r%3D%274.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%27323%27%20r%3D%278.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%27322%27%20r%3D%278.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%27341%27%20r%3D%278.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%27321%27%20r%3D%277.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27339%27%20r%3D%278.7%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27171%27%20cy%3D%27320%27%20r%3D%276.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27188%27%20cy%3D%27334%27%20r%3D%274.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27175%27%20cy%3D%27321%27%20r%3D%278.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27334%27%20r%3D%278.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27175%27%20cy%3D%27334%27%20r%3D%275.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27165%27%20cy%3D%27340%27%20r%3D%275.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27332%27%20r%3D%275.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27187%27%20cy%3D%27332%27%20r%3D%278.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27180%27%20cy%3D%27340%27%20r%3D%275.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%27333%27%20r%3D%274.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27342%27%20r%3D%277.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%27340%27%20r%3D%276.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27183%27%20cy%3D%27341%27%20r%3D%278.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27185%27%20cy%3D%27328%27%20r%3D%279.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27165%27%20cy%3D%27320%27%20r%3D%277.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M162.5%20350H189.5L185.0%20375.5H167.0Z%27%20fill%3D%27%23a5603a%27/%3E%3C/svg%3E") center/cover}
+.open #garden{transform:scale(1.08)}
+.doors{position:absolute;left:11%;right:11%;top:5.5%;bottom:6%;perspective:900px;overflow:hidden;border-radius:50% 50% 0 0/22% 22% 0 0}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transition:transform 3s cubic-bezier(.6,.05,.25,1);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20400%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%232a170b%27%20stroke-width%3D%275%27%3E%3Crect%20x%3D%2714%27%20y%3D%2722%27%20width%3D%2772%27%20height%3D%27150%27%20rx%3D%278%27/%3E%3Crect%20x%3D%2719%27%20y%3D%2727%27%20width%3D%2762%27%20height%3D%27140%27%20rx%3D%275%27%20stroke%3D%27%23b07b45%27%20stroke-width%3D%271.5%27/%3E%3Cg%20transform%3D%27translate%2850%2046%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%2080%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20114%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20148%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Crect%20x%3D%2714%27%20y%3D%27188%27%20width%3D%2772%27%20height%3D%2770%27%20rx%3D%278%27/%3E%3Crect%20x%3D%2719%27%20y%3D%27193%27%20width%3D%2762%27%20height%3D%2760%27%20rx%3D%275%27%20stroke%3D%27%23b07b45%27%20stroke-width%3D%271.5%27/%3E%3Cg%20transform%3D%27translate%2850%20212%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20246%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Crect%20x%3D%2714%27%20y%3D%27274%27%20width%3D%2772%27%20height%3D%27104%27%20rx%3D%278%27/%3E%3Crect%20x%3D%2719%27%20y%3D%27279%27%20width%3D%2762%27%20height%3D%2794%27%20rx%3D%275%27%20stroke%3D%27%23b07b45%27%20stroke-width%3D%271.5%27/%3E%3Cg%20transform%3D%27translate%2850%20298%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20332%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20366%29%27%20stroke%3D%27%23c08a50%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20r%3D%2713%27/%3E%3Cpath%20d%3D%27M0-13Q10%200%200%2013Q-10%200%200-13M-13%200Q0%2010%2013%200Q0-10-13%200%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/100% 100%,repeating-linear-gradient(90deg,#0000 0 13px,#0002 14px,#ffd59a12 17px,#0000 23px),linear-gradient(100deg,#7d4f2a,#45280f);box-shadow:inset 0 0 26px #000b}
+.leaf i{position:absolute;top:56%;width:20px;height:20px;border-radius:50%;border:3px solid #d9b56a;box-shadow:0 3px 6px #000a}
+.l{left:0;transform-origin:left}.r{right:0;transform-origin:right}.l i{right:7px}.r i{left:7px}
+.open .l{transform:rotateY(74deg)}.open .r{transform:rotateY(-74deg)}
+.knock .leaf{filter:brightness(1.3)}
+.arch{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3Cmask%20id%3D%27m%27%3E%3Crect%20width%3D%27100%27%20height%3D%27200%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M11%20188V52C11%20-2%2089%20-2%2089%2052V188Z%27/%3E%3C/mask%3E%3C/defs%3E%3Cg%20mask%3D%27url%28%23m%29%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20fill%3D%27%234a3826%27%20d%3D%27M0%200H100V200H0ZM11%20188V52C11%20-2%2089%20-2%2089%2052V188Z%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2751%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2768%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2785%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%279%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2726%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2743%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2760%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2777%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2794%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%270%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2751%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%279%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2777%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2794%27%20y%3D%2727%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%270%27%20y%3D%2736%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2736%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2736%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2751%27%20y%3D%2736%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2736%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%2736%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%279%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2777%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2794%27%20y%3D%2745%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%270%27%20y%3D%2754%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2754%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2754%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%2754%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2754%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%2754%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%279%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2777%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2794%27%20y%3D%2763%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%270%27%20y%3D%2772%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2772%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2772%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%2772%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2785%27%20y%3D%2772%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%279%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2777%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2794%27%20y%3D%2781%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%270%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%279%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2777%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2794%27%20y%3D%2799%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%270%27%20y%3D%27108%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%27108%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27108%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%27108%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2768%27%20y%3D%27108%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2785%27%20y%3D%27108%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%279%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2726%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2743%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2777%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2794%27%20y%3D%27117%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%270%27%20y%3D%27126%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%27126%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27126%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%27126%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2768%27%20y%3D%27126%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2785%27%20y%3D%27126%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%279%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2726%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2743%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2777%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2794%27%20y%3D%27135%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%270%27%20y%3D%27144%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%27144%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27144%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%27144%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2768%27%20y%3D%27144%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%27144%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%279%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2726%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2743%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2777%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2794%27%20y%3D%27153%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%270%27%20y%3D%27162%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2717%27%20y%3D%27162%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27162%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%27162%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2768%27%20y%3D%27162%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%27162%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%279%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2726%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2743%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2777%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2794%27%20y%3D%27171%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2717%27%20y%3D%27180%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27180%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2751%27%20y%3D%27180%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2768%27%20y%3D%27180%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2785%27%20y%3D%27180%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%27-8%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%279%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2726%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2743%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2777%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2794%27%20y%3D%27189%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%270%27%20y%3D%27198%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2717%27%20y%3D%27198%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27198%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3Crect%20x%3D%2751%27%20y%3D%27198%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%235a452f%27/%3E%3Crect%20x%3D%2768%27%20y%3D%27198%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%236b5439%27/%3E%3Crect%20x%3D%2785%27%20y%3D%27198%27%20width%3D%2716%27%20height%3D%278%27%20rx%3D%271.5%27%20fill%3D%27%237a6244%27/%3E%3C/g%3E%3Cpath%20d%3D%27M11%20188V52C11%20-2%2089%20-2%2089%2052V188Z%27%20fill%3D%27none%27%20stroke%3D%27%23b4946a%27%20stroke-width%3D%273.5%27/%3E%3Cpath%20d%3D%27M11%20188V52C11%20-2%2089%20-2%2089%2052V188Z%27%20fill%3D%27none%27%20stroke%3D%27%233a2a1a%27%20stroke-width%3D%27.7%27/%3E%3Crect%20y%3D%27188%27%20width%3D%27100%27%20height%3D%2712%27%20fill%3D%27%238c7254%27/%3E%3Ccircle%20cx%3D%27-4%27%20cy%3D%2711%27%20r%3D%272.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2711%27%20r%3D%273.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%275%27%20r%3D%273.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%271%27%20r%3D%273.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%271%27%20r%3D%271.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%2710%27%20r%3D%273.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%278%27%20r%3D%272.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%271%27%20r%3D%271.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2713%27%20r%3D%272.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271%27%20cy%3D%2711%27%20r%3D%273.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%275%27%20r%3D%273.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%272%27%20r%3D%272.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%279%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%2713%27%20r%3D%273.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%279%27%20r%3D%273.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2712%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271%27%20cy%3D%27-0%27%20r%3D%272.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%276%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%27-1%27%20r%3D%272.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%272%27%20r%3D%273.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-4%27%20cy%3D%2713%27%20r%3D%273.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-4%27%20cy%3D%278%27%20r%3D%272.7%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%27-0%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%27-0%27%20r%3D%272.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%27-0%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%270%27%20r%3D%272.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%2711%27%20r%3D%273.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%278%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%2713%27%20r%3D%273.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%2711%27%20r%3D%272.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2712%27%20r%3D%271.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2713%27%20r%3D%272.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%27-2%27%20r%3D%271.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%275%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%275%27%20r%3D%272.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2711%27%20r%3D%271.8%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%278%27%20r%3D%271.2%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%278%27%20r%3D%271.7%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%272%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%27-1%27%20r%3D%271.1%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%27-0%27%20r%3D%271.5%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%27-1%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%276%27%20r%3D%271.8%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%272%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2711%27%20r%3D%271.5%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%274%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%277%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.3%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%274%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%271%27%20r%3D%271.9%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%276%27%20r%3D%271.2%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271%27%20cy%3D%2710%27%20r%3D%271.1%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%274%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%275%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%2714%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%279%27%20r%3D%271.1%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2712%27%20r%3D%271.7%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2712%27%20r%3D%271.8%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%278%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2712%27%20r%3D%271.0%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%276%27%20r%3D%271.9%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2712%27%20r%3D%271.2%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%274%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271%27%20cy%3D%274%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%274%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%276%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2711%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%27-1%27%20r%3D%271.8%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%271.2%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%275%27%20r%3D%271.8%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%270%27%20r%3D%273.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%278%27%20r%3D%272.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%274%27%20r%3D%272.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%27-3%27%20r%3D%272.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%277%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%274%27%20r%3D%272.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2711%27%20r%3D%272.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2710%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%271%27%20r%3D%273.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27-2%27%20r%3D%273.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2712%27%20r%3D%273.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%274%27%20r%3D%273.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27-1%27%20r%3D%272.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2712%27%20r%3D%272.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27-4%27%20r%3D%271.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%272%27%20r%3D%271.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27-1%27%20r%3D%272.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2710%27%20r%3D%272.6%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%273%27%20r%3D%271.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%274%27%20r%3D%271.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%274%27%20r%3D%273.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27-3%27%20r%3D%271.7%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%27-0%27%20r%3D%271.2%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%27-2%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%27-1%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%2710%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%276%27%20r%3D%271.2%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%275%27%20r%3D%271.1%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%279%27%20r%3D%271.2%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2710%27%20r%3D%271.9%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%272%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%272%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27-0%27%20r%3D%271.1%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%27-4%27%20r%3D%271.8%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%27-2%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%276%27%20r%3D%271.9%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%272%27%20r%3D%271.2%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%272%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%271%27%20r%3D%271.1%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%27-1%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%273%27%20r%3D%271.7%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%272%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%275%27%20r%3D%271.2%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27-0%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%2710%27%20r%3D%272.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27-0%27%20r%3D%272.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%276%27%20r%3D%272.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27-2%27%20r%3D%273.0%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%275%27%20r%3D%271.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27-5%27%20r%3D%272.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%275%27%20r%3D%271.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%276%27%20r%3D%272.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27-1%27%20r%3D%273.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%270%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%27-3%27%20r%3D%272.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%27-6%27%20r%3D%272.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%278%27%20r%3D%272.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27-4%27%20r%3D%273.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%27-5%27%20r%3D%271.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%276%27%20r%3D%271.1%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27-1%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%27-2%27%20r%3D%271.4%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%271%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%27-4%27%20r%3D%271.7%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27-5%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2710%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27-3%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%271%27%20r%3D%271.7%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27-2%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%271%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%275%27%20r%3D%271.7%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%27-5%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%278%27%20r%3D%271.7%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%27-5%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%275%27%20r%3D%273.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2779%27%20cy%3D%27-0%27%20r%3D%271.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%27-3%27%20r%3D%272.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%277%27%20r%3D%272.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2781%27%20cy%3D%27-4%27%20r%3D%272.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%272%27%20r%3D%272.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2779%27%20cy%3D%27-0%27%20r%3D%272.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2779%27%20cy%3D%278%27%20r%3D%272.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%273%27%20r%3D%273.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%271%27%20r%3D%272.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%2710%27%20r%3D%272.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2781%27%20cy%3D%273%27%20r%3D%271.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2777%27%20cy%3D%275%27%20r%3D%272.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%273%27%20r%3D%273.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%277%27%20r%3D%273.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%274%27%20r%3D%272.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2783%27%20cy%3D%271%27%20r%3D%272.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%276%27%20r%3D%273.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27-3%27%20r%3D%273.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2782%27%20cy%3D%279%27%20r%3D%272.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%274%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%278%27%20r%3D%272.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%276%27%20r%3D%271.3%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%275%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%27-3%27%20r%3D%271.5%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%2712%27%20r%3D%271.3%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%274%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2786%27%20cy%3D%276%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2781%27%20cy%3D%27-1%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%27-3%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2773%27%20cy%3D%272%27%20r%3D%271.0%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%279%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%27-3%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%27-4%27%20r%3D%271.9%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%27-1%27%20r%3D%271.2%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2783%27%20cy%3D%277%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2771%27%20cy%3D%271%27%20r%3D%271.4%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%2710%27%20r%3D%271.9%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%279%27%20r%3D%271.0%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2775%27%20cy%3D%277%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%274%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%274%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%278%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2781%27%20cy%3D%272%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%274%27%20r%3D%272.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%273%27%20r%3D%273.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2713%27%20r%3D%272.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%274%27%20r%3D%272.5%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%279%27%20r%3D%271.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2711%27%20r%3D%273.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%279%27%20r%3D%272.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2715%27%20r%3D%272.6%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%276%27%20r%3D%272.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2712%27%20r%3D%271.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%271%27%20r%3D%271.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%272%27%20r%3D%271.9%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2714%27%20r%3D%272.7%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%2712%27%20r%3D%272.3%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%272%27%20r%3D%272.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%271%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%275%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%2711%27%20r%3D%272.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2799%27%20cy%3D%270%27%20r%3D%273.4%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%270%27%20r%3D%271.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%279%27%20r%3D%272.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%279%27%20r%3D%272.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%270%27%20r%3D%272.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%278%27%20r%3D%271.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%2710%27%20r%3D%272.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%2715%27%20r%3D%272.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%2714%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%278%27%20r%3D%272.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%271%27%20r%3D%272.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%275%27%20r%3D%272.5%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%275%27%20r%3D%272.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%277%27%20r%3D%273.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2712%27%20r%3D%271.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%278%27%20r%3D%272.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%271%27%20r%3D%272.7%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2712%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2713%27%20r%3D%271.7%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2715%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%275%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2714%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%275%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2714%27%20r%3D%271.7%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%273%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%277%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%279%27%20r%3D%271.1%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%2712%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%273%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%279%27%20r%3D%271.9%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2711%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%275%27%20r%3D%271.1%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2712%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2799%27%20cy%3D%273%27%20r%3D%271.3%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%275%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%2712%27%20r%3D%271.9%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%271%27%20r%3D%271.7%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%272%27%20r%3D%271.1%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%270%27%20r%3D%271.3%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%275%27%20r%3D%271.7%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2710%27%20r%3D%271.7%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%277%27%20r%3D%271.0%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2712%27%20r%3D%271.9%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%277%27%20r%3D%271.0%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2716%27%20r%3D%271.0%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2799%27%20cy%3D%2713%27%20r%3D%271.1%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%272%27%20r%3D%271.7%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%276%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%279%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%274%27%20r%3D%271.5%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%271%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2716%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271%27%20cy%3D%2740%27%20r%3D%272.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-5%27%20cy%3D%2740%27%20r%3D%272.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%2742%27%20r%3D%272.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%2742%27%20r%3D%271.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%2735%27%20r%3D%273.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2746%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2738%27%20r%3D%272.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2740%27%20r%3D%272.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2738%27%20r%3D%272.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%2744%27%20r%3D%271.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2738%27%20r%3D%272.1%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%2747%27%20r%3D%273.3%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-5%27%20cy%3D%2732%27%20r%3D%272.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%2735%27%20r%3D%273.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%2748%27%20r%3D%272.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2747%27%20r%3D%271.7%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2737%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2736%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2739%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2744%27%20r%3D%271.0%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2746%27%20r%3D%271.9%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2745%27%20r%3D%271.1%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%2737%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%2735%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%2742%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2748%27%20r%3D%271.0%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2742%27%20r%3D%271.0%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2736%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2733%27%20r%3D%271.8%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2734%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2740%27%20r%3D%272.1%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2799%27%20cy%3D%2749%27%20r%3D%273.4%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2755%27%20r%3D%271.8%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%2756%27%20r%3D%272.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%2743%27%20r%3D%272.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2743%27%20r%3D%271.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%2745%27%20r%3D%271.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2749%27%20r%3D%272.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2745%27%20r%3D%272.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2746%27%20r%3D%272.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%2750%27%20r%3D%272.1%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2752%27%20r%3D%273.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2741%27%20r%3D%272.8%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2741%27%20r%3D%272.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2747%27%20r%3D%272.8%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27105%27%20cy%3D%2740%27%20r%3D%271.7%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2749%27%20r%3D%271.9%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2753%27%20r%3D%271.8%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2746%27%20r%3D%271.4%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2753%27%20r%3D%271.0%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2755%27%20r%3D%271.7%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2748%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2749%27%20r%3D%271.9%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2748%27%20r%3D%271.4%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2746%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2747%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%2741%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%2742%27%20r%3D%271.2%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2751%27%20r%3D%271.4%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2741%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2779%27%20r%3D%272.5%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2774%27%20r%3D%272.9%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%2783%27%20r%3D%272.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2776%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2773%27%20r%3D%272.0%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2776%27%20r%3D%272.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%2782%27%20r%3D%273.2%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2787%27%20r%3D%271.2%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2783%27%20r%3D%271.3%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2777%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2776%27%20r%3D%271.2%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%2782%27%20r%3D%271.9%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2773%27%20r%3D%271.1%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-3%27%20cy%3D%2779%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%27101%27%20r%3D%273.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2796%27%20r%3D%273.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2795%27%20r%3D%273.2%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%2789%27%20r%3D%273.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2799%27%20cy%3D%2799%27%20r%3D%272.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%2792%27%20r%3D%272.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2789%27%20r%3D%272.1%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2787%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%2788%27%20r%3D%271.6%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%27101%27%20r%3D%271.5%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2796%27%20r%3D%271.9%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%2789%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2790%27%20r%3D%271.5%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2792%27%20r%3D%271.2%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%27180%27%20r%3D%272.4%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%27176%27%20r%3D%272.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%27176%27%20r%3D%272.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27182%27%20r%3D%273.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%27174%27%20r%3D%273.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27187%27%20r%3D%272.6%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27172%27%20r%3D%271.8%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%27176%27%20r%3D%272.4%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%27185%27%20r%3D%272.7%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%27184%27%20r%3D%272.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-2%27%20cy%3D%27179%27%20r%3D%271.6%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-1%27%20cy%3D%27186%27%20r%3D%271.7%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27-0%27%20cy%3D%27187%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%27183%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%27181%27%20r%3D%271.1%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27174%27%20r%3D%271.0%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%27179%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%27179%27%20r%3D%271.4%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%27174%27%20r%3D%271.1%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%272%27%20cy%3D%27176%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%27186%27%20r%3D%272.2%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27187%27%20r%3D%272.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2793%27%20cy%3D%27175%27%20r%3D%272.3%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%27183%27%20r%3D%271.9%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%27177%27%20r%3D%272.3%27%20fill%3D%27%23a3b462%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%27187%27%20r%3D%271.9%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27103%27%20cy%3D%27189%27%20r%3D%272.6%27%20fill%3D%27%237d9449%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%27174%27%20r%3D%273.0%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%27178%27%20r%3D%272.2%27%20fill%3D%27%233f5a2a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%27182%27%20r%3D%273.0%27%20fill%3D%27%2359763a%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%27179%27%20r%3D%271.5%27%20fill%3D%27%238d6bb0%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27102%27%20cy%3D%27180%27%20r%3D%271.8%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27177%27%20r%3D%271.3%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2791%27%20cy%3D%27186%27%20r%3D%271.1%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27186%27%20r%3D%271.4%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%27187%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%27175%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2797%27%20cy%3D%27176%27%20r%3D%271.5%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%27186%27%20r%3D%271.6%27%20fill%3D%27%23b497d6%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%27189%27%20r%3D%271.3%27%20fill%3D%27%23d7c3ea%27%20opacity%3D%271%27/%3E%3C/svg%3E") center/100% 100%}
+.seal{position:absolute;left:50%;top:42%;translate:-50% -50%;width:100px;height:100px;border-radius:50%;display:grid;place-content:center;white-space:nowrap;background:radial-gradient(circle at 35% 30%,#fbedbd,#a47c34);border:4px double #5c4017;color:#3a2a0d;font:700 30px "Aref Ruqaa",serif;box-shadow:0 8px 20px #000a;transition:.6s}
+.open .seal{opacity:0;scale:1.6}
+#words{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fffaf0;font-family:"Aref Ruqaa",Amiri,serif;text-shadow:0 2px 4px #000c,0 0 18px #3a2208;background:radial-gradient(ellipse 42% 38%,#2a1a0888,#0000);pointer-events:none}
+#words>*{opacity:0;translate:0 18px;transition:1.2s;margin:5px;font-size:21px}
+#words h1{font-size:68px;line-height:1.15;color:#fff;text-shadow:0 3px 14px #000}
+#words h1 span{display:block;font-size:28px;color:#f0d48d}
+.open #words>*{opacity:1;translate:0}
+.open #words>:nth-child(1){transition-delay:2s}.open #words>:nth-child(2){transition-delay:2.5s}.open #words>:nth-child(3){transition-delay:3.2s}.open #words>:nth-child(4){transition-delay:3.6s}.open #words>:nth-child(5){transition-delay:4.2s}
+#hint{position:absolute;bottom:9%;left:50%;translate:-50%;white-space:nowrap;color:#fff3d6;background:#2b1d10cc;border:1px solid #d9b56a;border-radius:99px;padding:8px 18px;font:700 15px Tajawal,sans-serif}
+.open #hint{visibility:hidden}
+#doves,#stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#doves{object-fit:cover;mix-blend-mode:screen;display:none}
+.petal{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#fff;text-shadow:0 0 3px #b38b47;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+main{max-width:460px;margin:auto;padding:28px 16px 90px;text-align:center}
+.card{background:#fffdf8;margin-bottom:22px;padding:34px 24px;border:1px solid #c9a75c;outline:1px solid #c9a75c66;outline-offset:-8px;border-radius:6px;box-shadow:0 12px 30px #3b4a3614}
+.card:first-child{border-radius:200px 200px 6px 6px;padding-top:70px}
+h2,.ar{font-family:Amiri,serif;color:var(--olive)}
+h2:after{content:"◆";display:block;font-size:10px;color:var(--gold);margin:2px 0 12px}
+.date{display:flex;justify-content:center;align-items:center;margin:10px 0 18px;color:var(--olive)}
+.date span{width:90px;padding:8px;border-block:1px solid var(--gold)}
+.date b{font:700 58px Amiri,serif;padding:0 18px;line-height:1.1}
+.row{display:flex;gap:18px;text-align:right;border-right:2px solid var(--gold);padding:12px 18px;position:relative}
+.row:before{content:"";position:absolute;right:-7px;top:20px;width:12px;height:12px;background:var(--gold);rotate:45deg}
+.row span{width:88px;color:var(--muted)}
+h2{font-size:30px;margin-bottom:8px}
+.gold{color:var(--gold)}
+p{margin:8px 0;line-height:1.8}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px}
+.count div{background:#f8f2e6;border-radius:12px;padding:10px;box-shadow:0 4px 0 #dcc89e}
+.count b{display:block;font-size:22px;color:var(--olive)}
+.btn,input,select{width:100%;font:700 15px Tajawal,sans-serif;border-radius:14px;padding:13px;margin-top:12px}
+input,select{border:1px solid #ddd1bc;background:#fff;font-weight:400}
+.btn{display:block;border:0;background:var(--olive);color:#fff;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #222c1f}
+.btn:active{translate:0 4px;box-shadow:0 1px 0 #222c1f}
+#music{position:fixed;bottom:10px;left:18px;z-index:12;width:auto;padding:10px 16px}
+</style>
 </head>
 <body>
+<section id="hero" role="button" tabindex="0" aria-label="اطرق الباب لفتح الدعوة">
+  <div id="garden"></div>
+  <div class="doors"><div class="leaf l"><i></i></div><div class="leaf r"><i></i></div></div>
+  <div class="arch"></div>
+  <div class="seal">م ❦ ص</div>
+  <div id="words"><p>دعوة حفلة الحنّة</p><h1>مريم<span>&amp;</span>صلاح</h1><p>الأحد ٢٧ كانون الأول ٢٠٢٦<br>الساعة الثالثة عصراً</p><p>نتشرّف بدعوتكم لمشاركتنا فرحتنا</p><p>❧ مرّر للأسفل ↓</p></div>
+  <div id="hint">اطرق الباب ثلاث مرات <span id="counter">0 / 3</span></div>
+  <video id="doves" src="doves.mp4" muted playsinline preload="auto"></video>
+  <canvas id="stage"></canvas>
+</section>
+<audio id="song" src="./gharrid.mp3" loop preload="auto"></audio>
+<button id="music" class="btn" type="button">♪ غرّد يا طير</button>
 
-  <canvas id="birds3DCanvas"></canvas>
-
-  <div id="doorOverlay">
-    <div id="doorArch" class="door-arch" role="button" tabindex="0" aria-label="اطرق الباب لفتح الدعوة">
-      <div class="door-cavity">
-        <div class="door-light-beam"></div>
-
-        <div class="door-leaf door-left">
-          <div class="door-panel panel-top"></div>
-          <div class="door-panel panel-bottom"></div>
-          <div class="hinge hinge-1"></div>
-          <div class="hinge hinge-2"></div>
-          <div class="hinge hinge-3"></div>
-          <div class="knocker"></div>
-        </div>
-
-        <div class="door-leaf door-right">
-          <div class="door-panel panel-top"></div>
-          <div class="door-panel panel-bottom"></div>
-          <div class="hinge hinge-1"></div>
-          <div class="hinge hinge-2"></div>
-          <div class="hinge hinge-3"></div>
-          <div class="knocker"></div>
-        </div>
-
-        <div class="door-center-crest">
-          <span class="names-mini">مريم &amp; صلاح</span>
-          <span class="tap-mini">اطرق الباب لفتح الدعوة</span>
-        </div>
-      </div>
+<main>
+  <section class="card"><p class="ar" style="font-size:24px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="ar" style="font-size:21px;line-height:2.1;margin:16px 0">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+    <p class="ar" style="font-size:21px;line-height:2">بسم الله الذي ألّف بين القلوب بالمودّة والرحمة، وجعل لنا من الفرح نصيباً</p>
+    <p>نتشرّف بدعوتكم لحضور حفل حنّة</p>
+    <p class="ar gold" style="font-size:34px;font-weight:700">مريم وصلاح</p>
+    <p>فبحضوركم تكتمل فرحتنا، وبدعائكم تحلّ البركة.</p>
+    <p class="ar" style="font-size:20px;margin-top:18px">دامت دياركم عامرة بالأفراح 🤍</p></section>
+  <section class="card">
+    <h2>العدّاد التنازلي</h2>
+    <div class="count">
+      <div><b id="d">0</b>يوم</div><div><b id="h">0</b>ساعة</div>
+      <div><b id="m">0</b>دقيقة</div><div><b id="s">0</b>ثانية</div>
     </div>
+  </section>
+  <section class="card">
+    <h2>التفاصيل والمكان</h2>
+    <div class="date"><span>الأحد</span><b>27</b><span>كانون الأول</span></div>
+    <p>الساعة الثالثة عصراً<br><b>قاعة السلطان – البصرة</b></p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+البصرة">موقع القاعة على الخريطة</a>
+    <button class="btn" type="button" id="cal">إضافة إلى التقويم</button>
+  </section>
+  <section class="card">
+    <h2>فقرات الحفل</h2>
+    <div class="row"><span>3:00 عصراً</span><b>استقبال الضيوف</b></div>
+    <div class="row"><span>4:00 عصراً</span><b>فقرة الحنة</b></div>
+    <div class="row"><span>5:00 مساءً</span><b>الضيافة والتصوير</b></div>
+  </section>
+  <section class="card">
+    <h2>تأكيد الحضور</h2>
+    <form id="rsvp">
+      <input id="guest" placeholder="الاسم الكريم" aria-label="الاسم" required>
+      <select id="att" aria-label="هل ستحضر؟"><option>نعم، سأحضر</option><option>ربما</option><option>أعتذر عن الحضور</option></select>
+      <select id="num" aria-label="عدد الحضور"><option>شخص واحد</option><option>شخصان</option><option>3 أشخاص</option><option>4 أشخاص</option><option>أكثر من 4 أشخاص</option></select>
+      <button class="btn">إرسال التأكيد عبر واتساب</button>
+    </form>
+  </section>
+</main>
 
-    <div class="door-caption">
-      <div class="t1">اطرق الباب ثلاث مرات</div>
-      <div id="knockCounter" class="t2">0 / 3</div>
-    </div>
-  </div>
+<script>
+// رقم واتساب صاحب الدعوة، مثال: 9647XXXXXXXXX
+const HOST_PHONE = '';
+const $ = id => document.getElementById(id);
+const song = $('song'), music = $('music');
 
-  <audio id="bgMusic" src="./gharrid.mp3" loop preload="auto"></audio>
-  <button id="musicBtn" type="button" onclick="toggleMusic()">♪ غرّد يا طير</button>
+/* الموسيقى */
+const play = () => song.play().catch(() => {});
+song.onplay = () => music.textContent = '❚❚ إيقاف الموسيقى';
+song.onpause = () => music.textContent = '♪ غرّد يا طير';
+music.onclick = () => song.paused ? play() : song.pause();
 
-  <main class="container">
-    <section class="card hero">
-      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <div class="heading-sub">دَعْوَةُ حَفْلَةِ الحِنَّة</div>
-      <div class="invite-line">نتشرف بدعوتكم لمشاركتنا فرحتنا بحضور حفلة الحنّة</div>
-      <div class="names">مريم <span class="amp">&amp;</span> صلاح</div>
-      <div class="divider"></div>
-      <p class="verse">حضوركم يتمم فرحتنا .. وأهلاً وسهلاً بالجميع</p>
-    </section>
+const hero = $('hero'), video = $('doves'), cv = $('stage'), g = cv.getContext('2d');
+let knocks = 0, audio, birds = [], running = false;
 
-    <section class="card">
-      <h3 class="section-title">العدّاد التنازلي للحفل</h3>
-      <div class="divider"></div>
-      <div class="countdown">
-        <div class="cd-box"><span id="cdDays" class="cd-num">0</span><span class="cd-label">يوم</span></div>
-        <div class="cd-box"><span id="cdHours" class="cd-num">0</span><span class="cd-label">ساعة</span></div>
-        <div class="cd-box"><span id="cdMins" class="cd-num">0</span><span class="cd-label">دقيقة</span></div>
-        <div class="cd-box"><span id="cdSecs" class="cd-num">0</span><span class="cd-label">ثانية</span></div>
-      </div>
-    </section>
+function knockSound() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.setValueAtTime(160, t);
+    o.frequency.exponentialRampToValueAtTime(45, t + .15);
+    g.gain.setValueAtTime(.6, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .2);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + .2);
+  } catch (e) {}
+}
 
-    <section class="card">
-      <h3 class="section-title">التفاصيل والمكان</h3>
-      <div class="divider"></div>
-      <div class="detail-row"><strong>التاريخ:</strong> الأحد، 27 ديسمبر 2026</div>
-      <div class="detail-row"><strong>الوقت:</strong> الساعة الثالثة عصراً (3:00 PM)</div>
-      <div class="detail-row"><strong>المكان:</strong> قاعة السلطان – البصرة</div>
+function knock() {
+  if (knocks === 3) return;
+  knockSound(); play();
+  hero.classList.add('knock'); setTimeout(() => hero.classList.remove('knock'), 150);
+  $('counter').textContent = ++knocks + ' / 3';
+  if (knocks === 3) { hero.classList.add('open'); setTimeout(fly, 1100); }
+}
+hero.onclick = knock;
+hero.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knock(); } };
 
-      <a class="btn btn-olive" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+البصرة" target="_blank" rel="noopener">
-        موقع قاعة السلطان على الخريطة
-      </a>
-      <button class="btn btn-gold" type="button" onclick="addToCalendar()">إضافة إلى التقويم</button>
-    </section>
+/* الحمام: فيديو حقيقي doves.mp4 إن وُجد، وإلا حمام مرسوم */
+function fly() {
+  video.style.display = 'block';
+  video.onended = () => video.style.display = 'none';
+  video.play().catch(() => { video.style.display = 'none'; drawnDoves(); });
+}
+function drawnDoves() {
+  cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+  for (let i = 0; i < 9; i++) birds.push({
+    x: cv.width * (.3 + Math.random() * .4), y: cv.height * (.55 + Math.random() * .25),
+    vx: (Math.random() - .5) * 3, vy: -1.8 - Math.random() * 2,
+    s: .35 + Math.random() * .5, t: Math.random() * 6 });
+  if (!running) { running = true; frame(); }
+}
+function feather(x, y, len, w, angle, color) {
+  g.save(); g.translate(x, y); g.rotate(angle);
+  g.beginPath(); g.ellipse(len / 2, 0, len / 2, w, 0, 0, 7);
+  g.fillStyle = color; g.fill();
+  g.strokeStyle = '#9aa1ad55'; g.stroke(); g.restore();
+}
+function wing(flap, far) {
+  g.save(); g.translate(0, -8); g.scale(1, flap);
+  for (let i = 0; i < 9; i++)
+    feather(-i * 5, -i, 105 - i * 6, 8, -1.75 - i * .13, far ? '#d5d9e0' : '#fff');
+  for (let i = 0; i < 6; i++)
+    feather(12 - i * 7, 2, 48, 10, -1.9 - i * .1, far ? '#c8cdd6' : '#eef0f4');
+  g.restore();
+}
+function frame() {
+  g.clearRect(0, 0, cv.width, cv.height);
+  birds = birds.filter(b => b.y > -150);
+  for (const b of birds) {
+    b.x += b.vx; b.y += b.vy; b.t += .16;
+    const flap = Math.sin(b.t);
+    g.save(); g.translate(b.x, b.y); g.scale(b.vx < 0 ? -b.s : b.s, b.s); g.rotate(-.25);
+    wing(flap * .85, true);
+    for (let i = -3; i <= 3; i++) feather(-35, 3, 62, 7, Math.PI + i * .12, '#e8ebf0');
+    feather(-48, 3, 100, 23, 0, '#fdfdfd');
+    feather(30, -3, 40, 13, -.45, '#fff');
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(68, -22, 13, 0, 7); g.fill();
+    g.fillStyle = '#d99a62'; g.beginPath(); g.moveTo(79, -26); g.lineTo(93, -19); g.lineTo(78, -17); g.fill();
+    g.fillStyle = '#222'; g.beginPath(); g.arc(72, -25, 2.2, 0, 7); g.fill();
+    wing(flap, false);
+    g.restore();
+  }
+  if (birds.length) requestAnimationFrame(frame); else running = false;
+}
 
-    <section class="card">
-      <h3 class="section-title">فقرات الحفل</h3>
-      <div class="divider"></div>
-      <div class="schedule-item"><span class="label">استقبال الضيوف</span><span class="time">3:00 عصراً</span></div>
-      <div class="schedule-item"><span class="label">فقرة الحنة</span><span class="time">4:00 عصراً</span></div>
-      <div class="schedule-item"><span class="label">الضيافة والتصوير</span><span class="time">5:00 مساءً</span></div>
-    </section>
+/* أزهار متساقطة */
+for (let i = 0; i < 16; i++) {
+  const f = document.createElement('span');
+  f.className = 'petal'; f.textContent = '✿';
+  f.style.cssText = `left:${Math.random() * 100}vw;font-size:${10 + Math.random() * 12}px;animation-duration:${8 + Math.random() * 9}s;animation-delay:-${Math.random() * 15}s`;
+  document.body.appendChild(f);
+}
 
-    <section class="card">
-      <h3 class="section-title">تأكيد الحضور (RSVP)</h3>
-      <div class="divider"></div>
-      <form onsubmit="submitRSVP(event)">
-        <div class="form-group">
-          <label for="guestName">الاسم الكريم</label>
-          <input id="guestName" type="text" placeholder="اكتب اسمك هنا" required />
-        </div>
-        <div class="form-group">
-          <label for="guestCount">عدد الحضور</label>
-          <select id="guestCount">
-            <option value="شخص واحد">شخص واحد</option>
-            <option value="شخصان">شخصان</option>
-            <option value="3 أشخاص">3 أشخاص</option>
-            <option value="4 أشخاص">4 أشخاص</option>
-            <option value="أكثر من 4 أشخاص">أكثر من 4 أشخاص</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-olive" style="margin-top: 16px;">تأكيد الحضور</button>
-      </form>
-      <div id="rsvpMsg"></div>
-    </section>
-  </main>
+/* العدّاد */
+const when = Date.parse('2026-12-27T15:00:00+03:00');
+function tick() {
+  const t = Math.max(0, when - Date.now()) / 1000;
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = Math.floor(t / 3600 % 24);
+  $('m').textContent = Math.floor(t / 60 % 60);
+  $('s').textContent = Math.floor(t % 60);
+}
+tick(); setInterval(tick, 1000);
 
-  <script>
-    let audioCtx = null;
-    let knocks = 0;
-    let opening = false;
+$('cal').onclick = () => {
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Henna//AR', 'BEGIN:VEVENT',
+    'UID:henna-mariam-salah-2026', 'DTSTAMP:20261223T000000Z',
+    'DTSTART:20261227T120000Z', 'DTEND:20261227T160000Z',
+    'SUMMARY:حفل حنة مريم وصلاح', 'LOCATION:قاعة السلطان - البصرة',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'henna.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+};
 
-    const overlay = document.getElementById('doorOverlay');
-    const arch = document.getElementById('doorArch');
-    const counter = document.getElementById('knockCounter');
-    const bgMusic = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-
-    if (bgMusic) {
-      bgMusic.preload = 'auto';
-      bgMusic.load();
-    }
-
-    function playKnockSound() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        audioCtx = audioCtx || new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(155, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-        gain.gain.setValueAtTime(0.45, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.18);
-      } catch (_) {}
-    }
-
-    const canvas = document.getElementById('birds3DCanvas');
-    const ctx3d = canvas.getContext('2d');
-    let birds = [];
-    let animId = null;
-
-    function resizeCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx3d.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    function spawn3DBirds(count = 22) {
-      const cx = window.innerWidth * 0.5;
-      const cy = window.innerHeight * 0.56;
-      for (let i = 0; i < count; i++) {
-        const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.4;
-        const speed = 1.6 + Math.random() * 2.4;
-        birds.push({
-          x: cx + (Math.random() - 0.5) * 120,
-          y: cy + (Math.random() - 0.5) * 90,
-          z: 60 + Math.random() * 240,
-          vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1),
-          vy: -Math.abs(Math.sin(angle) * speed) - 1.1,
-          vz: 0.7 + Math.random() * 1.4,
-          wingPhase: Math.random() * Math.PI * 2,
-          wingSpeed: 0.18 + Math.random() * 0.12,
-          size: 16 + Math.random() * 14,
-          alpha: 0,
-          life: 0,
-          maxLife: 240 + Math.random() * 120
-        });
-      }
-      if (!animId) renderBirds3D();
-    }
-
-    function drawSingle3DBird(b) {
-      const fov = 420;
-      const scale = fov / (fov + b.z);
-      const sx = window.innerWidth * 0.5 + (b.x - window.innerWidth * 0.5) * scale;
-      const sy = window.innerHeight * 0.5 + (b.y - window.innerHeight * 0.5) * scale;
-      const span = b.size * scale * 1.9;
-      const flap = Math.sin(b.wingPhase) * span * 0.65;
-
-      ctx3d.save();
-      ctx3d.translate(sx, sy);
-      ctx3d.globalAlpha = b.alpha;
-      ctx3d.shadowColor = 'rgba(0, 0, 0, 0.22)';
-      ctx3d.shadowBlur = 10 * scale;
-
-      ctx3d.beginPath();
-      ctx3d.moveTo(0, 0);
-      ctx3d.quadraticCurveTo(-span * 0.55, -flap * 1.15, -span, -flap * 0.25);
-      ctx3d.quadraticCurveTo(-span * 0.45, flap * 0.2, 0, 2);
-      ctx3d.fillStyle = '#c59d4b';
-      ctx3d.fill();
-
-      ctx3d.beginPath();
-      ctx3d.moveTo(0, 0);
-      ctx3d.quadraticCurveTo(span * 0.55, -flap * 1.25, span, -flap * 0.3);
-      ctx3d.quadraticCurveTo(span * 0.45, flap * 0.25, 0, 2);
-      ctx3d.fillStyle = '#f5df9e';
-      ctx3d.fill();
-
-      ctx3d.beginPath();
-      ctx3d.ellipse(0, 1, 4.2 * scale, 2.2 * scale, 0, 0, Math.PI * 2);
-      ctx3d.fillStyle = '#4e3a20';
-      ctx3d.fill();
-
-      ctx3d.restore();
-    }
-
-    function renderBirds3D() {
-      ctx3d.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      birds.sort((a, b) => b.z - a.z);
-
-      for (let i = birds.length - 1; i >= 0; i--) {
-        const b = birds[i];
-        b.life++;
-        b.x += b.vx;
-        b.y += b.vy;
-        b.z += b.vz;
-        b.wingPhase += b.wingSpeed;
-
-        if (b.life < 25) b.alpha = b.life / 25;
-        else if (b.life > b.maxLife - 45) b.alpha = Math.max(0, (b.maxLife - b.life) / 45);
-        else b.alpha = 0.96;
-
-        drawSingle3DBird(b);
-        if (b.life >= b.maxLife || b.y < -120) birds.splice(i, 1);
-      }
-
-      if (birds.length > 0) animId = requestAnimationFrame(renderBirds3D);
-      else animId = null;
-    }
-
-    function finishOpening() {
-      arch.classList.add('open');
-      try {
-        spawn3DBirds(22);
-        setTimeout(() => spawn3DBirds(16), 850);
-      } catch (_) {}
-
-      try {
-        const p = bgMusic.play();
-        if (p && p.then) {
-          p.then(() => { musicBtn.textContent = '❚❚ إيقاف المولود'; }).catch(() => {});
-        }
-      } catch (_) {}
-
-      setTimeout(() => {
-        overlay.classList.add('done');
-        overlay.style.pointerEvents = 'none';
-        setTimeout(() => { overlay.style.display = 'none'; }, 900);
-      }, 1250);
-    }
-
-    function knockDoor() {
-      if (opening) return;
-      knocks = Math.min(knocks + 1, 3);
-      playKnockSound();
-
-      if (bgMusic && bgMusic.paused) {
-        bgMusic.muted = false;
-        bgMusic.volume = 1;
-        bgMusic.play().then(() => {
-          musicBtn.textContent = '❚❚ إيقاف المولود';
-        }).catch(() => {});
-      }
-
-      arch.classList.remove('knocking');
-      void arch.offsetWidth;
-      arch.classList.add('knocking');
-      counter.textContent = `${knocks} / 3`;
-
-      if (knocks >= 3) {
-        opening = true;
-        counter.textContent = '3 / 3';
-        setTimeout(finishOpening, 340);
-      }
-    }
-
-    arch.addEventListener('click', knockDoor);
-    arch.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        knockDoor();
-      }
-    });
-
-    function toggleMusic() {
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => {
-          musicBtn.textContent = '❚❚ إيقاف المولود';
-        }).catch(() => {
-          alert('تأكد من رفع ملف الصوت باسم gharrid.mp3 بجانب index.html');
-        });
-      } else {
-        bgMusic.pause();
-        musicBtn.textContent = '♪ غرّد يا طير';
-      }
-    }
-
-    const eventDate = new Date('2026-12-27T15:00:00+03:00').getTime();
-    function updateCountdown() {
-      const diff = Math.max(0, eventDate - Date.now());
-      document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
-      document.getElementById('cdHours').textContent = Math.floor((diff / 3600000) % 24);
-      document.getElementById('cdMins').textContent = Math.floor((diff / 60000) % 60);
-      document.getElementById('cdSecs').textContent = Math.floor((diff / 1000) % 60);
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    function addToCalendar() {
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-        'DTSTART:20261227T120000Z', 'DTEND:20261227T160000Z',
-        'SUMMARY:حفل حنة مريم وصلاح', 'LOCATION:قاعة السلطان - البصرة',
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'henna-mariam-salah.ics'; a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function submitRSVP(e) {
-      e.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const count = document.getElementById('guestCount').value;
-      const msg = document.getElementById('rsvpMsg');
-      msg.style.display = 'block';
-      msg.textContent = `شكراً لك يا ${name}، تم تسجيل تأكيد حضوركم (${count}).`;
-      e.target.reset();
-    }
-  </script>
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const text = `بخصوص دعوة حفل حنة مريم وصلاح.\nالاسم: ${$('guest').value.trim()}\nالحضور: ${$('att').value}\nعدد الحضور: ${$('num').value}`;
+  window.open(`https://wa.me/${HOST_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
+};
+</script>
 </body>
 </html>
