@@ -9,291 +9,561 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f0e4; --card: #fffdf8; --olive: #3b4a36;
-      --gold: #b38b47; --gold-light: #e2c583; --text: #2e2923; --muted: #6c6154;
+      --bg: #f6f0e4;
+      --card: #fffdf8;
+      --olive: #3b4a36;
+      --gold: #b38b47;
+      --gold-light: #e2c583;
+      --text: #2e2923;
+      --muted: #6c6154;
+      --border: rgba(179, 139, 71, 0.3);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Tajawal', sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(226, 197, 131, 0.25), transparent 48%),
+        radial-gradient(circle at bottom left, rgba(59, 74, 54, 0.11), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* الباب */
-    #doorGate {
-      position: fixed; inset: 0; z-index: 99999;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at center, #3b2d1f, #17100b);
-      padding: 20px; transition: opacity 0.6s ease;
+    /* ================= شاشة الباب الحقيقي 3D ================= */
+    #doorOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, #3d2e20 0%, #17100b 100%);
+      perspective: 1800px;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
     }
-    #doorGate.hide { opacity: 0; pointer-events: none; }
-
-    .door-box {
-      position: relative; width: min(84vw, 330px); height: min(60vh, 450px);
-      border-radius: 170px 170px 16px 16px; border: 5px solid var(--gold-light);
-      overflow: hidden; cursor: pointer; background: #fff7e6; perspective: 1200px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    #doorOverlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .leaf {
-      position: absolute; top: 0; width: 50%; height: 100%;
-      background: linear-gradient(180deg, #6e4b2c, #372312);
-      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .door-arch {
+      position: relative;
+      width: min(88vw, 360px);
+      height: min(66vh, 500px);
+      border-radius: 190px 190px 18px 18px;
+      padding: 14px;
+      background: linear-gradient(145deg, #f1d99b, #9c7432 55%, #5c4017);
+      box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.78),
+        inset 0 2px 6px rgba(255, 248, 224, 0.65);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      user-select: none;
     }
-    .leaf.l { left: 0; transform-origin: left center; border-right: 2px solid var(--gold-light); }
-    .leaf.r { right: 0; transform-origin: right center; border-left: 2px solid var(--gold-light); }
-    .door-box.open .leaf.l { transform: rotateY(-115deg); }
-    .door-box.open .leaf.r { transform: rotateY(115deg); }
 
-    .crest {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      z-index: 5; background: var(--olive); color: #fff8ea;
-      border: 2px solid var(--gold-light); border-radius: 999px;
-      padding: 12px 22px; text-align: center; white-space: nowrap;
-      font-family: 'Amiri', serif; font-size: 24px; pointer-events: none;
+    .door-cavity {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 178px 178px 10px 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #fff9e8 0%, #ead6ad 62%, #c9ab72 100%);
+      box-shadow: inset 0 0 45px rgba(34, 21, 10, 0.75);
+      transform-style: preserve-3d;
     }
-    .door-box.open .crest { opacity: 0; }
 
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
+    .door-light-beam {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 246, 214, 0.95), rgba(255, 246, 214, 0) 70%);
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
     }
-    .shake { animation: shake 0.24s ease-in-out 2; }
+    .door-arch.open .door-light-beam { opacity: 1; }
 
-    .hint { margin-top: 16px; color: #fff4dc; text-align: center; }
-    .hint .num { direction: ltr; unicode-bidi: isolate; color: var(--gold-light); font-size: 18px; margin-top: 4px; }
+    .door-leaf {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1.45s cubic-bezier(0.2, 0.85, 0.25, 1);
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.22), transparent 18%, transparent 82%, rgba(0,0,0,0.28)),
+        linear-gradient(180deg, #6e4b2c 0%, #4b311b 52%, #2f1d0f 100%);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.45);
+    }
 
-    /* الطيور */
-    #birdsCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 100000; }
+    .door-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 2px solid rgba(226, 197, 131, 0.55);
+    }
+    .door-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 2px solid rgba(226, 197, 131, 0.55);
+    }
 
-    /* البطاقة */
-    .wrap { max-width: 460px; margin: 0 auto; padding: 20px 14px 90px; }
+    .door-panel {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      border: 2px solid rgba(226, 197, 131, 0.52);
+      border-radius: 10px;
+      box-shadow:
+        inset 0 3px 8px rgba(0,0,0,0.45),
+        0 1px 0 rgba(255,235,185,0.25);
+    }
+    .panel-top { top: 18%; height: 28%; border-radius: 70px 70px 10px 10px; }
+    .panel-bottom { bottom: 10%; height: 34%; }
+
+    .hinge {
+      position: absolute;
+      width: 10px;
+      height: 28px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #7c5821, #f0d797, #7c5821);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .door-left .hinge { left: 4px; }
+    .door-right .hinge { right: 4px; }
+    .hinge-1 { top: 24%; }
+    .hinge-2 { top: 54%; }
+    .hinge-3 { top: 80%; }
+
+    .knocker {
+      position: absolute;
+      top: 52%;
+      width: 28px;
+      height: 46px;
+      border-radius: 16px;
+      border: 3px solid #e7c982;
+      background: radial-gradient(circle at 30% 25%, #fff0bd, #9b7028 75%);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.55);
+      transform-origin: top center;
+    }
+    .door-left .knocker { right: 16px; }
+    .door-right .knocker { left: 16px; }
+
+    .door-arch.open .door-left { transform: rotateY(-118deg); }
+    .door-arch.open .door-right { transform: rotateY(118deg); }
+
+    @keyframes doorKnock3D {
+      0%, 100% { transform: rotateY(0deg) translateZ(0); }
+      25% { transform: rotateY(-4.5deg) translateZ(12px); }
+      60% { transform: rotateY(4.5deg) translateZ(12px); }
+    }
+    .door-arch.knocking { animation: doorKnock3D 0.26s ease-in-out 2; }
+
+    .door-center-crest {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) translateZ(24px);
+      z-index: 6;
+      background: linear-gradient(180deg, rgba(59,74,54,0.96), rgba(34,45,32,0.98));
+      color: #fff8ea;
+      border: 2px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 12px 24px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .door-arch.open .door-center-crest {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+    .door-center-crest .names-mini {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+      display: block;
+    }
+    .door-center-crest .tap-mini {
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+
+    .door-caption {
+      margin-top: 18px;
+      text-align: center;
+      color: #f9efd9;
+    }
+    .door-caption .t1 { font-family: 'Amiri', serif; font-size: 25px; }
+    .door-caption .t2 {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-top: 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* ================= كانفاس الطيور 3D ================= */
+    #birds3DCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10002;
+    }
+
+    /* ================= البطاقة الرئيسية ================= */
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 20px 14px 96px;
+    }
+
     .card {
-      background: var(--card); border: 1px solid rgba(179,139,71,0.3);
-      border-radius: 22px; padding: 24px 20px; margin-bottom: 16px; text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(59, 74, 54, 0.06);
+      text-align: center;
     }
-    .names { font-family: 'Amiri', serif; font-size: 40px; color: var(--olive); font-weight: 700; }
-    .title { font-family: 'Amiri', serif; font-size: 27px; color: var(--olive); margin-bottom: 10px; }
-    .cd { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
-    .cd div { background: #f8f2e6; border-radius: 12px; padding: 10px 4px; }
-    .cd span { display: block; font-size: 22px; font-weight: 700; color: var(--olive); }
-    .row {
-      display: flex; justify-content: space-between; background: #fbf7ef;
-      border-right: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-top: 8px;
+
+    .hero {
+      padding: 34px 20px 28px;
+      border: 1.5px solid rgba(179, 139, 71, 0.42);
     }
+    .bismillah { font-family: 'Amiri', serif; font-size: 23px; color: var(--gold); margin-bottom: 10px; }
+    .heading-sub { font-family: 'Amiri', serif; font-size: 24px; color: var(--olive); margin-bottom: 6px; }
+    .invite-line { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .names { font-family: 'Amiri', serif; font-size: 42px; font-weight: 700; color: var(--olive); line-height: 1.25; }
+    .amp { color: var(--gold); font-size: 28px; display: block; line-height: 1.1; }
+    .divider { width: 92px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 14px auto; }
+    .verse { font-size: 15px; color: var(--muted); }
+
+    h3.section-title { font-family: 'Amiri', serif; font-size: 28px; color: var(--olive); }
+
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .cd-box { background: #f8f2e6; border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; }
+    .cd-num { font-size: 22px; font-weight: 700; color: var(--olive); display: block; }
+    .cd-label { font-size: 12px; color: var(--muted); }
+
+    .detail-row { margin: 10px 0; font-size: 16px; line-height: 1.7; }
+    .detail-row strong { color: var(--olive); }
+
     .btn {
-      display: block; width: 100%; padding: 13px; border: none; border-radius: 999px;
-      background: var(--olive); color: #fff; font-family: inherit; font-size: 15px;
-      font-weight: 700; text-decoration: none; cursor: pointer; margin-top: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; padding: 13px 18px; border-radius: 999px; border: none;
+      font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700;
+      text-decoration: none; cursor: pointer; margin-top: 10px;
     }
-    .btn.gold { background: var(--gold); }
-    input, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #d6cab4;
-      margin-top: 6px; margin-bottom: 12px; font-family: inherit;
+    .btn-olive { background: var(--olive); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+
+    .schedule-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fbf7ef; border-right: 4px solid var(--gold);
+      border-radius: 12px; padding: 13px 16px; margin-top: 10px; font-size: 16px;
     }
+    .schedule-item .label { font-weight: 700; }
+    .schedule-item .time { color: var(--muted); font-size: 14px; }
+
+    .form-group { text-align: right; margin-top: 14px; }
+    .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--olive); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid #ddd1bc; background: #fff; font-family: 'Tajawal', sans-serif; font-size: 15px;
+    }
+    #rsvpMsg { margin-top: 12px; font-size: 14px; color: var(--olive); font-weight: 700; display: none; }
+
     #musicBtn {
       position: fixed; bottom: 18px; left: 18px; z-index: 9998;
-      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--gold-light);
-      background: var(--olive); color: #fff; cursor: pointer;
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(226, 197, 131, 0.65);
+      background: rgba(59, 74, 54, 0.95); color: #fff8ea;
+      font-family: 'Tajawal', sans-serif; font-size: 14px; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.24);
     }
   </style>
 </head>
 <body>
-  <canvas id="birdsCanvas"></canvas>
 
-  <div id="doorGate">
-    <div id="doorBox" class="door-box">
-      <div class="leaf l"></div>
-      <div class="leaf r"></div>
-      <div class="crest">مريم &amp; صلاح</div>
+  <canvas id="birds3DCanvas"></canvas>
+
+  <div id="doorOverlay">
+    <div id="doorArch" class="door-arch" role="button" tabindex="0" aria-label="اطرق الباب لفتح الدعوة">
+      <div class="door-cavity">
+        <div class="door-light-beam"></div>
+
+        <div class="door-leaf door-left">
+          <div class="door-panel panel-top"></div>
+          <div class="door-panel panel-bottom"></div>
+          <div class="hinge hinge-1"></div>
+          <div class="hinge hinge-2"></div>
+          <div class="hinge hinge-3"></div>
+          <div class="knocker"></div>
+        </div>
+
+        <div class="door-leaf door-right">
+          <div class="door-panel panel-top"></div>
+          <div class="door-panel panel-bottom"></div>
+          <div class="hinge hinge-1"></div>
+          <div class="hinge hinge-2"></div>
+          <div class="hinge hinge-3"></div>
+          <div class="knocker"></div>
+        </div>
+
+        <div class="door-center-crest">
+          <span class="names-mini">مريم &amp; صلاح</span>
+          <span class="tap-mini">اطرق الباب لفتح الدعوة</span>
+        </div>
+      </div>
     </div>
-    <div class="hint">
-      <div style="font-family:'Amiri',serif;font-size:24px;">اطرق الباب ثلاث مرات</div>
-      <div id="knockNum" class="num">0 / 3</div>
+
+    <div class="door-caption">
+      <div class="t1">اطرق الباب ثلاث مرات</div>
+      <div id="knockCounter" class="t2">0 / 3</div>
     </div>
   </div>
 
   <audio id="bgMusic" src="./gharrid.mp3" loop preload="auto"></audio>
-  <button id="musicBtn" type="button">♪ غرّد يا طير</button>
+  <button id="musicBtn" type="button" onclick="toggleMusic()">♪ غرّد يا طير</button>
 
-  <main class="wrap">
-    <section class="card">
-      <div style="color:var(--gold);font-family:'Amiri',serif;font-size:22px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <div class="title">دَعْوَةُ حَفْلَةِ الحِنَّة</div>
-      <div class="names">مريم &amp; صلاح</div>
-      <p style="color:var(--muted);margin-top:8px;">حضوركم يتمم فرحتنا .. وأهلاً وسهلاً بالجميع</p>
+  <main class="container">
+    <section class="card hero">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="heading-sub">دَعْوَةُ حَفْلَةِ الحِنَّة</div>
+      <div class="invite-line">نتشرف بدعوتكم لمشاركتنا فرحتنا بحضور حفلة الحنّة</div>
+      <div class="names">مريم <span class="amp">&amp;</span> صلاح</div>
+      <div class="divider"></div>
+      <p class="verse">حضوركم يتمم فرحتنا .. وأهلاً وسهلاً بالجميع</p>
     </section>
 
     <section class="card">
-      <div class="title">العدّاد التنازلي للحفل</div>
-      <div class="cd">
-        <div><span id="d">0</span>يوم</div>
-        <div><span id="h">0</span>ساعة</div>
-        <div><span id="m">0</span>دقيقة</div>
-        <div><span id="s">0</span>ثانية</div>
+      <h3 class="section-title">العدّاد التنازلي للحفل</h3>
+      <div class="divider"></div>
+      <div class="countdown">
+        <div class="cd-box"><span id="cdDays" class="cd-num">0</span><span class="cd-label">يوم</span></div>
+        <div class="cd-box"><span id="cdHours" class="cd-num">0</span><span class="cd-label">ساعة</span></div>
+        <div class="cd-box"><span id="cdMins" class="cd-num">0</span><span class="cd-label">دقيقة</span></div>
+        <div class="cd-box"><span id="cdSecs" class="cd-num">0</span><span class="cd-label">ثانية</span></div>
       </div>
     </section>
 
     <section class="card">
-      <div class="title">التفاصيل والمكان</div>
-      <p><strong>التاريخ:</strong> الأحد، 27 ديسمبر 2026</p>
-      <p><strong>الوقت:</strong> الساعة الثالثة عصراً (3:00 PM)</p>
-      <p><strong>المكان:</strong> قاعة السلطان – البصرة</p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+البصرة" target="_blank" rel="noopener">موقع قاعة السلطان على الخريطة</a>
-      <button class="btn gold" type="button" onclick="addCal()">إضافة إلى التقويم</button>
+      <h3 class="section-title">التفاصيل والمكان</h3>
+      <div class="divider"></div>
+      <div class="detail-row"><strong>التاريخ:</strong> الأحد، 27 ديسمبر 2026</div>
+      <div class="detail-row"><strong>الوقت:</strong> الساعة الثالثة عصراً (3:00 PM)</div>
+      <div class="detail-row"><strong>المكان:</strong> قاعة السلطان – البصرة المعقل</div>
+
+      <a class="btn btn-olive" href="https://www.google.com/maps/search/?api=1&query=قاعة+السلطان+البصرة" target="_blank" rel="noopener">
+        موقع قاعة السلطان على الخريطة
+      </a>
+      <button class="btn btn-gold" type="button" onclick="addToCalendar()">إضافة إلى التقويم</button>
     </section>
 
     <section class="card">
-      <div class="title">فقرات الحفل</div>
-      <div class="row"><strong>استقبال الضيوف</strong><span>3:00 عصراً</span></div>
-      <div class="row"><strong>فقرة الحنة</strong><span>4:00 عصراً</span></div>
-      <div class="row"><strong>الضيافة والتصوير</strong><span>5:00 مساءً</span></div>
+      <h3 class="section-title">فقرات الحفل</h3>
+      <div class="divider"></div>
+      <div class="schedule-item"><span class="label">استقبال الضيوف</span><span class="time">3:00 عصراً</span></div>
+      <div class="schedule-item"><span class="label">فقرة الحنة</span><span class="time">4:00 عصراً</span></div>
+      <div class="schedule-item"><span class="label">الضيافة والتصوير</span><span class="time">5:00 مساءً</span></div>
     </section>
 
     <section class="card">
-      <div class="title">تأكيد الحضور (RSVP)</div>
-      <form id="rsvpForm">
-        <label style="display:block;text-align:right;font-weight:700;">الاسم الكريم
-          <input id="gName" type="text" placeholder="اكتب اسمك هنا" required />
-        </label>
-        <label style="display:block;text-align:right;font-weight:700;">عدد الحضور
-          <select id="gCount">
-            <option>شخص واحد</option>
-            <option>شخصان</option>
-            <option>3 أشخاص</option>
-            <option>4 أشخاص</option>
+      <h3 class="section-title">تأكيد الحضور (RSVP)</h3>
+      <div class="divider"></div>
+      <form onsubmit="submitRSVP(event)">
+        <div class="form-group">
+          <label for="guestName">الاسم الكريم</label>
+          <input id="guestName" type="text" placeholder="اكتب اسمك هنا" required />
+        </div>
+        <div class="form-group">
+          <label for="guestCount">عدد الحضور</label>
+          <select id="guestCount">
+            <option value="شخص واحد">شخص واحد</option>
+            <option value="شخصان">شخصان</option>
+            <option value="3 أشخاص">3 أشخاص</option>
+            <option value="4 أشخاص">4 أشخاص</option>
+            <option value="أكثر من 4 أشخاص">أكثر من 4 أشخاص</option>
           </select>
-        </label>
-        <button class="btn" type="submit">تأكيد الحضور</button>
+        </div>
+        <button type="submit" class="btn btn-olive" style="margin-top: 16px;">تأكيد الحضور</button>
       </form>
-      <div id="rsvpDone" style="margin-top:10px;font-weight:700;color:var(--olive);"></div>
+      <div id="rsvpMsg"></div>
     </section>
   </main>
 
   <script>
-    const doorBox = document.getElementById('doorBox');
-    const doorGate = document.getElementById('doorGate');
-    const knockNum = document.getElementById('knockNum');
+    let audioCtx = null;
+    let knocks = 0;
+    let opening = false;
+
+    const overlay = document.getElementById('doorOverlay');
+    const arch = document.getElementById('doorArch');
+    const counter = document.getElementById('knockCounter');
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
 
-    let count = 0, locked = false;
-
-    function knockSound() {
+    function playKnockSound() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
-        const c = new Ctx(), o = c.createOscillator(), g = c.createGain();
-        o.type = 'triangle';
-        o.frequency.setValueAtTime(150, c.currentTime);
-        o.frequency.exponentialRampToValueAtTime(45, c.currentTime + 0.14);
-        g.gain.setValueAtTime(0.35, c.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.16);
-        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.17);
+        if (!Ctx) return;
+        audioCtx = audioCtx || new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(155, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
       } catch (_) {}
     }
 
-    const canvas = document.getElementById('birdsCanvas');
-    const ctx = canvas.getContext('2d');
-    let birds = [], raf = null;
+    const canvas = document.getElementById('birds3DCanvas');
+    const ctx3d = canvas.getContext('2d');
+    let birds = [];
+    let animId = null;
 
-    function fit() {
-      canvas.width = innerWidth;
-      canvas.height = innerHeight;
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx3d.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    fit(); addEventListener('resize', fit);
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-    function startBirds() {
-      for (let i = 0; i < 28; i++) {
+    function spawn3DBirds(count = 22) {
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.56;
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.4;
+        const speed = 1.6 + Math.random() * 2.4;
         birds.push({
-          x: innerWidth * 0.5 + (Math.random() - 0.5) * 140,
-          y: innerHeight * 0.55 + (Math.random() - 0.5) * 90,
-          vx: (Math.random() - 0.5) * 5,
-          vy: -(2.2 + Math.random() * 3.2),
-          phase: Math.random() * 6.28,
-          size: 14 + Math.random() * 12,
-          life: 0, max: 150 + Math.random() * 60
+          x: cx + (Math.random() - 0.5) * 120,
+          y: cy + (Math.random() - 0.5) * 90,
+          z: 60 + Math.random() * 240,
+          vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1),
+          vy: -Math.abs(Math.sin(angle) * speed) - 1.1,
+          vz: 0.7 + Math.random() * 1.4,
+          wingPhase: Math.random() * Math.PI * 2,
+          wingSpeed: 0.18 + Math.random() * 0.12,
+          size: 16 + Math.random() * 14,
+          alpha: 0,
+          life: 0,
+          maxLife: 240 + Math.random() * 120
         });
       }
-      if (!raf) loopBirds();
+      if (!animId) renderBirds3D();
     }
 
-    function loopBirds() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function drawSingle3DBird(b) {
+      const fov = 420;
+      const scale = fov / (fov + b.z);
+      const sx = window.innerWidth * 0.5 + (b.x - window.innerWidth * 0.5) * scale;
+      const sy = window.innerHeight * 0.5 + (b.y - window.innerHeight * 0.5) * scale;
+      const span = b.size * scale * 1.9;
+      const flap = Math.sin(b.wingPhase) * span * 0.65;
+
+      ctx3d.save();
+      ctx3d.translate(sx, sy);
+      ctx3d.globalAlpha = b.alpha;
+      ctx3d.shadowColor = 'rgba(0, 0, 0, 0.22)';
+      ctx3d.shadowBlur = 10 * scale;
+
+      ctx3d.beginPath();
+      ctx3d.moveTo(0, 0);
+      ctx3d.quadraticCurveTo(-span * 0.55, -flap * 1.15, -span, -flap * 0.25);
+      ctx3d.quadraticCurveTo(-span * 0.45, flap * 0.2, 0, 2);
+      ctx3d.fillStyle = '#c59d4b';
+      ctx3d.fill();
+
+      ctx3d.beginPath();
+      ctx3d.moveTo(0, 0);
+      ctx3d.quadraticCurveTo(span * 0.55, -flap * 1.25, span, -flap * 0.3);
+      ctx3d.quadraticCurveTo(span * 0.45, flap * 0.25, 0, 2);
+      ctx3d.fillStyle = '#f5df9e';
+      ctx3d.fill();
+
+      ctx3d.beginPath();
+      ctx3d.ellipse(0, 1, 4.2 * scale, 2.2 * scale, 0, 0, Math.PI * 2);
+      ctx3d.fillStyle = '#4e3a20';
+      ctx3d.fill();
+
+      ctx3d.restore();
+    }
+
+    function renderBirds3D() {
+      ctx3d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      birds.sort((a, b) => b.z - a.z);
+
       for (let i = birds.length - 1; i >= 0; i--) {
         const b = birds[i];
-        b.life++; b.x += b.vx; b.y += b.vy; b.phase += 0.25;
-        const flap = Math.sin(b.phase) * b.size * 0.7;
-        const a = Math.max(0, 1 - b.life / b.max);
+        b.life++;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.z += b.vz;
+        b.wingPhase += b.wingSpeed;
 
-        ctx.save(); ctx.translate(b.x, b.y); ctx.globalAlpha = a;
-        ctx.fillStyle = '#e7c982';
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(-b.size, -flap, -b.size * 1.6, -flap * 0.2);
-        ctx.quadraticCurveTo(0, 4, b.size * 1.6, -flap * 0.2);
-        ctx.quadraticCurveTo(b.size, -flap, 0, 0);
-        ctx.fill(); ctx.restore();
+        if (b.life < 25) b.alpha = b.life / 25;
+        else if (b.life > b.maxLife - 45) b.alpha = Math.max(0, (b.maxLife - b.life) / 45);
+        else b.alpha = 0.96;
 
-        if (b.life >= b.max) birds.splice(i, 1);
+        drawSingle3DBird(b);
+        if (b.life >= b.maxLife || b.y < -120) birds.splice(i, 1);
       }
-      raf = birds.length ? requestAnimationFrame(loopBirds) : null;
+
+      if (birds.length > 0) animId = requestAnimationFrame(renderBirds3D);
+      else animId = null;
     }
 
-    function openCard() {
-      doorBox.classList.add('open');
-      startBirds();
-      bgMusic.play().then(() => { musicBtn.textContent = '❚❚ إيقاف المولود'; }).catch(() => {});
+    function finishOpening() {
+      arch.classList.add('open');
+      try {
+        spawn3DBirds(22);
+        setTimeout(() => spawn3DBirds(16), 850);
+      } catch (_) {}
+
+      try {
+        const p = bgMusic.play();
+        if (p && p.then) {
+          p.then(() => { musicBtn.textContent = '❚❚ إيقاف المولود'; }).catch(() => {});
+        }
+      } catch (_) {}
+
       setTimeout(() => {
-        doorGate.classList.add('hide');
-        setTimeout(() => { doorGate.remove(); }, 650);
-      }, 1050);
+        overlay.classList.add('done');
+        overlay.style.pointerEvents = 'none';
+        setTimeout(() => { overlay.style.display = 'none'; }, 900);
+      }, 1250);
     }
 
-    doorBox.addEventListener('click', () => {
-      if (locked) return;
-      count++;
-      knockNum.textContent = `${count} / 3`;
-      knockSound();
-      doorBox.classList.remove('shake');
-      void doorBox.offsetWidth;
-      doorBox.classList.add('shake');
+    function knockDoor() {
+      if (opening) return;
+      knocks = Math.min(knocks + 1, 3);
+      playKnockSound();
 
-      if (count >= 3) {
-        locked = true;
-        setTimeout(openCard, 280);
-      }
-    });
+      arch.classList.remove('knocking');
+      void arch.offsetWidth;
+      arch.classList.add('knocking');
+      counter.textContent = `${knocks} / 3`;
 
-    musicBtn.addEventListener('click', () => {
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => { musicBtn.textContent = '❚❚ إيقاف المولود'; }).catch(() => {});
-      } else {
-        bgMusic.pause();
-        musicBtn.textContent = '♪ غرّد يا طير';
-      }
-    });
-
-    const target = new Date('2026-12-27T15:00:00+03:00').getTime();
-    setInterval(() => {
-      const diff = Math.max(0, target - Date.now());
-      d.textContent = Math.floor(diff / 86400000);
-      h.textContent = Math.floor((diff / 3600000) % 24);
-      m.textContent = Math.floor((diff / 60000) % 60);
-      s.textContent = Math.floor((diff / 1000) % 60);
-    }, 1000);
-
-    function addCal() {
-      const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20261227T120000Z\r\nDTEND:20261227T160000Z\r\nSUMMARY:حفل حنة مريم وصلاح\r\nLOCATION:قاعة السلطان - البصرة\r\nEND:VEVENT\r\nEND:VCALENDAR';
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      a.download = 'henna-mariam-salah.ics';
-      a.click();
-    }
-
-    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('rsvpDone').textContent = `شكراً لك يا ${gName.value}، تم تسجيل حضوركم (${gCount.value}).`;
-      e.target.reset();
-    });
-  </script>
-</body>
-</html>
+      if (knocks >= 3) {
+        opening = true;
+        counter.textContent = '
